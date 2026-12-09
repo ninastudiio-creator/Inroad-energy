@@ -542,7 +542,7 @@ footer a:focus-visible,
   .desktop-br { display: none; }
 
   .resources-list { padding: 6px var(--pad-x) 72px; }
-  .resource-filters { gap: 28px; margin-bottom: 24px; }
+  .resource-filters { gap: 20px; margin-bottom: 24px; justify-content: space-between; } /* spread edge to edge */
   .resource-filter { padding: 10px 0 14px; white-space: nowrap; }
   .resource-grid { grid-template-columns: 1fr; gap: 16px; }
   .resource-card-text { padding: 24px 24px 22px; }
