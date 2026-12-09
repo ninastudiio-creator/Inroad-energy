@@ -136,40 +136,45 @@
 
   <!-- ── ARTICLES ───────────────────────────────────── -->
   <section class="resources-list" aria-label="Articles">
-    <div class="resource-grid resource-grid--two">
-      <a class="resource-card fade-up" href="/resources/untapped-power-within-existing-infrastructure/">
-        <div class="resource-card-img resource-card-img--contain"><img src="/resources/img/infrastructure-thumb.png" alt="" loading="lazy" decoding="async" /></div>
+    <div class="resource-filters" role="group" aria-label="Filter articles by topic">
+      <button type="button" class="resource-filter is-active" data-topic="all" aria-pressed="true">All</button>
+      <button type="button" class="resource-filter" data-topic="gas" aria-pressed="false">Gas</button>
+      <button type="button" class="resource-filter" data-topic="power-markets" aria-pressed="false">Power &amp; Markets</button>
+    </div>
+    <div class="resource-grid" id="resource-grid">
+      <a class="resource-card fade-up" href="/resources/untapped-power-within-existing-infrastructure/" data-topic="power-markets">
+        <div class="resource-card-img"><img src="/resources/img/infrastructure-photo.jpg" width="1280" height="720" alt="" loading="lazy" decoding="async" /></div>
         <div class="resource-card-text">
-          <p class="resource-tag">Energy Recovery</p>
+          <p class="resource-tag">Power &amp; Markets</p>
           <h2 class="resource-card-title">The Untapped Power Within Existing Infrastructure</h2>
-          <p class="resource-card-desc">Gas networks, water systems and industrial plants dissipate pressure and heat every day. How proven technologies turn that energy into electricity.</p>
+          <p class="resource-card-desc">Unlocking electricity generation from energy already flowing through existing infrastructure.</p>
           <p class="resource-card-meta">3 min read <span class="resource-card-arrow" aria-hidden="true">→</span></p>
         </div>
       </a>
-      <a class="resource-card fade-up" href="/resources/turning-lost-gas-pressure-into-electricity/">
-        <div class="resource-card-img"><img src="/resources/img/gas-pressure-thumb.jpg" alt="" loading="lazy" decoding="async" /></div>
+      <a class="resource-card fade-up" href="/resources/turning-lost-gas-pressure-into-electricity/" data-topic="gas">
+        <div class="resource-card-img"><img src="/resources/img/gas-pressure-photo.jpg" width="1280" height="720" alt="" loading="lazy" decoding="async" /></div>
         <div class="resource-card-text">
-          <p class="resource-tag">Gas Pressure Recovery</p>
+          <p class="resource-tag">Gas</p>
           <h2 class="resource-card-title">Turning Lost Gas Pressure into Electricity</h2>
-          <p class="resource-card-desc">How a turboexpander installed in parallel with an existing pressure reduction station turns lost gas pressure into electricity, with gas delivery unchanged.</p>
+          <p class="resource-card-desc">Recovering pressure energy at existing gas reduction stations.</p>
           <p class="resource-card-meta">4 min read <span class="resource-card-arrow" aria-hidden="true">→</span></p>
         </div>
       </a>
-      <a class="resource-card fade-up" href="/resources/untapped-power-of-gas-compressor-stations/">
-        <div class="resource-card-img"><img src="/resources/img/compressor-thumb.jpg" alt="" loading="lazy" decoding="async" /></div>
+      <a class="resource-card fade-up" href="/resources/untapped-power-of-gas-compressor-stations/" data-topic="gas">
+        <div class="resource-card-img"><img src="/resources/img/compressor-photo.jpg" width="1280" height="720" alt="" loading="lazy" decoding="async" /></div>
         <div class="resource-card-text">
-          <p class="resource-tag">Compressor Station Waste Heat</p>
+          <p class="resource-tag">Gas</p>
           <h2 class="resource-card-title">The Untapped Power of Gas Compressor Stations</h2>
-          <p class="resource-card-desc">Gas turbines at pipeline compressor stations exhaust heat at roughly 430–570°C. How Organic Rankine Cycle systems turn it into multi-megawatt power.</p>
+          <p class="resource-card-desc">Converting compressor exhaust heat into multi-megawatt power generation.</p>
           <p class="resource-card-meta">4 min read <span class="resource-card-arrow" aria-hidden="true">→</span></p>
         </div>
       </a>
-      <a class="resource-card fade-up" href="/resources/industrial-gas-pressure-into-on-site-electricity/">
-        <div class="resource-card-img"><img src="/resources/img/industrial-thumb.jpg" alt="" loading="lazy" decoding="async" /></div>
+      <a class="resource-card fade-up" href="/resources/industrial-gas-pressure-into-on-site-electricity/" data-topic="gas">
+        <div class="resource-card-img"><img src="/resources/img/industrial-photo.jpg" width="1280" height="720" alt="" loading="lazy" decoding="async" /></div>
         <div class="resource-card-text">
-          <p class="resource-tag">Industrial Pressure Recovery</p>
+          <p class="resource-tag">Gas</p>
           <h2 class="resource-card-title">Turning Industrial Gas Pressure into On-Site Electricity</h2>
-          <p class="resource-card-desc">Industrial facilities that reduce high-pressure gas on site can recover that energy as electricity and use it directly, behind the meter.</p>
+          <p class="resource-card-desc">Transforming industrial gas supply infrastructure into a source of on-site power.</p>
           <p class="resource-card-meta">4 min read <span class="resource-card-arrow" aria-hidden="true">→</span></p>
         </div>
       </a>
