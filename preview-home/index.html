@@ -427,18 +427,6 @@
     }
     .film.is-sound .film-video { filter: none; }
     .film.is-sound .film-tint { opacity: 0; }
-    /* phones: the whole 16:9 film, shown only in fullscreen */
-    .film-full {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      background: #000;
-      opacity: 0;
-      pointer-events: none;
-    }
-    .film-full:fullscreen { opacity: 1; pointer-events: auto; }
     .film-hit {
       position: absolute;
       inset: 0;
@@ -486,23 +474,21 @@
     }
     .film.is-sound .film-icon-on { display: block; }
 
-    /* Call to watch: big words around a glass play button.
-       Phones stack it (PLAY / button / VIDEO); desktop lays it in a row. */
+    /* Call to watch: big words either side of a glass play button (scaled down on phones) */
     .film-cta {
       position: absolute;
       inset: 0;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 22px;
+      gap: 12px;
       color: var(--stone);
       pointer-events: none;
       transition: opacity 0.5s ease, transform 0.6s var(--film-ease);
     }
     .film-cta-word {
       position: relative;
-      font-size: clamp(64px, 19vw, 96px);
+      font-size: clamp(34px, 10vw, 64px);
       font-weight: 500;
       line-height: 1;
       letter-spacing: -0.035em;
@@ -514,8 +500,8 @@
       position: absolute;
       left: 0.2em;
       bottom: 100%;
-      margin-bottom: 10px;
-      font-size: 12px;
+      margin-bottom: 8px;
+      font-size: 10px;
       font-weight: 500;
       letter-spacing: 0.14em;
       white-space: nowrap;
@@ -525,14 +511,14 @@
       right: 0.1em;
       bottom: auto;
       top: 100%;
-      margin: 12px 0 0;
+      margin: 8px 0 0;
     }
     .film-cta-pill {
       display: flex;
       align-items: center;
       justify-content: center;
-      width: 120px;
-      height: 60px;
+      width: clamp(64px, 17vw, 110px);
+      height: clamp(36px, 9.5vw, 56px);
       border-radius: 100px;
       background: rgba(250,247,241,0.1);
       border: 1px solid rgba(250,247,241,0.45);
@@ -545,10 +531,7 @@
     .film.is-sound .film-sound { opacity: 1; }
     .film.is-sound .film-cta { opacity: 0; transform: scale(0.97); }
     @media (min-width: 861px) {
-      .film-cta {
-        flex-direction: row;
-        gap: clamp(20px, 2.6vw, 44px);
-      }
+      .film-cta { gap: clamp(20px, 2.6vw, 44px); }
       .film-cta-word { font-size: clamp(44px, 5vw, 92px); }
       .film-cta-pill {
         width: clamp(112px, 9.5vw, 170px);
@@ -1053,9 +1036,8 @@
       section { padding: 60px var(--pad-x); }
       /* phones: the film alone, edge to edge — no navy band (locked; later tweaks are desktop only) */
       #conviction { padding: 0; }
-      /* phones: the film fills the screen height from a portrait crop taken above the burned-in
-         subtitles; a second tap opens the whole 16:9 film (with subtitles) fullscreen */
-      .film { border-radius: 0; aspect-ratio: auto; height: 100vh; height: 100svh; min-height: 560px; }
+      /* phones: the film at screen width and its own 16:9 height; a second tap opens it fullscreen */
+      .film { border-radius: 0; }
 
       /* The navy band spans the page width, keeping the standard side gap */
       #why-now { padding: 48px 0 56px; }
@@ -1260,8 +1242,7 @@
     <div class="film" id="film">
       <video id="film-video" class="film-video" muted playsinline loop preload="none"
              poster="/film-poster.jpg?v=3"
-             data-src-web="/film-web.mp4" data-src-mobile="/film-portrait.mp4"
-             data-poster-mobile="/film-poster-portrait.jpg" data-src-full="/film-mobile.mp4"
+             data-src-web="/film-web.mp4" data-src-mobile="/film-mobile.mp4"
              aria-label="Inroad Energy: how we recover wasted energy at gas pressure reduction stations"></video>
       <span class="film-tint" aria-hidden="true"></span>
       <div class="film-cta" aria-hidden="true">
@@ -1553,74 +1534,48 @@
     }
 
     // Brand film: loads and plays muted only while in view; a click restarts it with sound.
-    // Phones play a portrait crop; a second tap there opens the whole 16:9 film fullscreen.
+    // On phones a second tap opens it fullscreen.
     const film = document.getElementById('film');
     const filmVideo = document.getElementById('film-video');
     const filmHit = document.getElementById('film-hit');
     if (film && filmVideo && filmHit) {
-      const phoneMq = window.matchMedia('(max-width: 860px)');
-      const isPhone = phoneMq.matches;
+      const isPhone = window.matchMedia('(max-width: 860px)').matches;
       let filmLoaded = false;
       let filmInView = false;
-      let fullPlayer = null;
-      if (isPhone && filmVideo.dataset.posterMobile) filmVideo.poster = filmVideo.dataset.posterMobile;
       function loadFilm() {
         if (filmLoaded) return;
         filmLoaded = true;
-        filmVideo.src = isPhone ? filmVideo.dataset.srcMobile : filmVideo.dataset.srcWeb;
+        filmVideo.src = window.matchMedia('(max-width: 768px)').matches ? filmVideo.dataset.srcMobile : filmVideo.dataset.srcWeb;
       }
       function setSound(on) {
         filmVideo.muted = !on;
         film.classList.toggle('is-sound', on);
         filmHit.setAttribute('aria-label', on ? (isPhone ? 'Watch the film fullscreen' : 'Mute the film') : 'Play the film with sound');
       }
-      // The fullscreen player holds the whole 16:9 film; it starts loading once the sound is on
-      function prepareFullPlayer() {
-        if (fullPlayer) return;
-        fullPlayer = document.createElement('video');
-        fullPlayer.className = 'film-full';
-        fullPlayer.setAttribute('playsinline', '');
-        fullPlayer.preload = 'auto';
-        fullPlayer.src = filmVideo.dataset.srcFull;
-        film.appendChild(fullPlayer);
-        fullPlayer.addEventListener('webkitendfullscreen', backToInline);
-        document.addEventListener('fullscreenchange', () => {
-          if (!document.fullscreenElement) backToInline();
-        });
-      }
-      // Leaving fullscreen (or failing to enter it) hands playback back to the inline film
-      function backToInline() {
-        if (!fullPlayer) return;
-        if (!fullPlayer.paused) filmVideo.currentTime = fullPlayer.currentTime;
-        fullPlayer.pause();
-        fullPlayer.controls = false;
+      function leftFullscreen() {
+        filmVideo.controls = false;
         filmVideo.play().catch(() => {});
       }
+      filmVideo.addEventListener('webkitendfullscreen', leftFullscreen);
+      document.addEventListener('fullscreenchange', () => {
+        if (!document.fullscreenElement) leftFullscreen();
+      });
       function openFullscreen() {
-        if (!fullPlayer) prepareFullPlayer();
-        fullPlayer.currentTime = filmVideo.currentTime;
-        fullPlayer.muted = false;
-        fullPlayer.controls = true;
-        filmVideo.pause();
-        fullPlayer.play().catch(() => {});
+        filmVideo.controls = true;
         try {
-          if (fullPlayer.webkitEnterFullscreen && !fullPlayer.requestFullscreen) {
-            // iPhone: the native player
-            fullPlayer.webkitEnterFullscreen();
-          } else if (fullPlayer.requestFullscreen) {
-            fullPlayer.requestFullscreen().then(() => {
+          if (filmVideo.webkitEnterFullscreen && !filmVideo.requestFullscreen) {
+            filmVideo.webkitEnterFullscreen();   // iPhone: the native player
+          } else if (filmVideo.requestFullscreen) {
+            filmVideo.requestFullscreen().then(() => {
               screen.orientation?.lock?.('landscape').catch(() => {});
-            }).catch(backToInline);
-          } else {
-            backToInline();
+            }).catch(() => { filmVideo.controls = false; });
           }
         } catch (e) {
-          backToInline();
+          filmVideo.controls = false;
         }
-        // Some browsers leave the request hanging: if fullscreen hasn't opened, never leave
-        // sound playing behind a hidden player
+        // some browsers leave the request hanging: don't leave the player controls showing inline
         setTimeout(() => {
-          if (!document.fullscreenElement && !fullPlayer.webkitDisplayingFullscreen && !fullPlayer.paused) backToInline();
+          if (!document.fullscreenElement && !filmVideo.webkitDisplayingFullscreen) filmVideo.controls = false;
         }, 1000);
       }
       // Reduced motion: no autoplay; the poster waits for a click
@@ -1645,7 +1600,6 @@
           filmVideo.currentTime = 0;
           setSound(true);
           filmVideo.play().catch(() => {});
-          if (isPhone) prepareFullPlayer();
         } else if (isPhone) {
           openFullscreen();
         } else {
