@@ -448,75 +448,34 @@
       padding: 0;
       cursor: pointer;
     }
-    /* Call to watch: big words either side of a glass play button (scaled down on phones) */
-    .film-cta {
+    /* Sound cue: a small glass button in the corner, so the film itself stays clear.
+       Desktop: bottom right. Phones: top right, away from the subtitles. */
+    .film-cue {
       position: absolute;
-      inset: 0;
-      display: flex;
+      right: 28px;
+      bottom: 28px;
+      display: inline-flex;
       align-items: center;
-      justify-content: center;
-      gap: 12px;
-      color: var(--stone);
-      /* a soft shadow keeps the words legible over bright, full-colour frames */
-      text-shadow: 0 2px 24px rgba(15,26,46,0.45);
-      pointer-events: none;
-      transition: opacity 0.5s ease, transform 0.6s var(--film-ease);
-    }
-    .film-cta-word {
-      position: relative;
-      font-size: clamp(34px, 10vw, 64px);
-      font-weight: 500;
-      line-height: 1;
-      letter-spacing: -0.035em;
-      text-transform: uppercase;
-    }
-    /* the L–A pair in PLAY closes up more than VIDEO's letters, so it gets a little air */
-    .film-cta-word--play { letter-spacing: 0; }
-    .film-cta-meta {
-      position: absolute;
-      left: 0.2em;
-      bottom: 100%;
-      margin-bottom: 8px;
-      font-size: 10px;
-      font-weight: 500;
-      letter-spacing: 0.14em;
-      white-space: nowrap;
-    }
-    .film-cta-meta--end {
-      left: auto;
-      right: 0.1em;
-      bottom: auto;
-      top: 100%;
-      margin: 8px 0 0;
-    }
-    .film-cta-pill {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: clamp(64px, 17vw, 110px);
-      height: clamp(36px, 9.5vw, 56px);
+      gap: 10px;
+      height: 44px;
+      padding: 0 20px 0 16px;
       border-radius: 100px;
-      background: rgba(250,247,241,0.1);
-      border: 1px solid rgba(250,247,241,0.45);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      transition: background 0.35s ease, border-color 0.35s ease, color 0.35s ease, transform 0.5s var(--film-ease);
+      background: rgba(15,26,46,0.28);
+      border: 1px solid rgba(250,247,241,0.55);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: var(--stone);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      pointer-events: none;
+      transition: background 0.3s ease, border-color 0.3s ease, color 0.3s ease, opacity 0.4s ease;
     }
-    .film.is-active .film-cta { opacity: 0; transform: scale(0.97); }
-    @media (min-width: 861px) {
-      .film-cta { gap: clamp(20px, 2.6vw, 44px); }
-      .film-cta-word { font-size: clamp(38px, 3.9vw, 72px); }
-      .film-cta-pill {
-        width: clamp(88px, 7.4vw, 132px);
-        height: clamp(44px, 3.75vw, 66px);
-      }
-      .film:hover .film-cta-pill {
-        background: var(--stone);
-        border-color: var(--stone);
-        color: var(--navy);
-        transform: scale(1.04);
-      }
-    }
+    .film-cue svg { display: block; flex: none; }
+    .film:hover .film-cue { background: var(--stone); border-color: var(--stone); color: var(--navy); }
+    .film.is-active .film-cue { opacity: 0; }
 
     /* Player bar: shown once the film is playing in colour; fades away while it plays untouched */
     .film-bar {
@@ -1103,6 +1062,7 @@
       .film-bar { gap: 8px; padding: 36px 10px 6px; }
       .film-time { font-size: 11px; letter-spacing: 0.04em; margin: 0 4px; }
       .film-track-knob { transform: scale(1); }
+      .film-cue { top: 14px; right: 14px; bottom: auto; height: 36px; padding: 0 14px 0 12px; gap: 8px; font-size: 10px; letter-spacing: 0.14em; }
 
       /* What we do — the 157px desktop top padding has ID specificity, so the
          generic `section` rule never reached it on phones. */
@@ -1301,13 +1261,10 @@
              data-src-web="/film-web.mp4" data-src-mobile="/film-mobile.mp4"
              aria-label="Inroad Energy: how we recover wasted energy at gas pressure reduction stations"></video>
       <span class="film-tint" aria-hidden="true"></span>
-      <div class="film-cta" aria-hidden="true">
-        <span class="film-cta-word film-cta-word--play"><span class="film-cta-meta">[ 01:06 ]</span>Play</span>
-        <span class="film-cta-pill">
-          <svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.2-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" fill="currentColor"/></svg>
-        </span>
-        <span class="film-cta-word">Video<span class="film-cta-meta film-cta-meta--end">With sound</span></span>
-      </div>
+      <span class="film-cue" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>
+        Watch with sound
+      </span>
       <button type="button" class="film-hit" id="film-hit" aria-label="Play the film with sound"></button>
       <div class="film-bar" id="film-bar">
         <button type="button" class="film-btn is-on" id="film-play" aria-label="Pause">
@@ -1603,8 +1560,8 @@
       updateYellowBar();
     }
 
-    // Brand film: plays muted, grey and navy only while in view. Pressing play starts it from the
-    // beginning in colour with sound, and brings up the player bar (pause, scrub, sound, fullscreen).
+    // Brand film: plays muted under a light navy wash only while in view. A click turns the sound on
+    // from the same moment, lifts the wash and brings up the player bar (pause, scrub, sound, fullscreen).
     // At the end it returns to the muted loop.
     const film = document.getElementById('film');
     const filmVideo = document.getElementById('film-video');
@@ -1673,7 +1630,6 @@
         active = true;
         film.classList.add('is-active');
         filmVideo.loop = false;
-        filmVideo.currentTime = 0;
         filmVideo.muted = false;
         filmVideo.play().catch(() => {});
         filmHit.setAttribute('aria-label', 'Pause or play the film');
