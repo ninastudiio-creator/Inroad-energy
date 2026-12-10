@@ -1,0 +1,1642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f1a2e" />
+  <!-- Google Analytics, loaded by /consent.js only after the visitor accepts -->
+  <script src="/consent.js" defer></script>
+  <title>Inroad Energy — Clean Energy Project Developer</title>
+  <meta name="description" content="We develop, own and operate projects that recover the energy already being wasted inside existing infrastructure — from first site visit into long-term operation." />
+  <!-- Hidden review copy of the home page (brand film section). Not linked, not in the sitemap. -->
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="canonical" href="https://inroad.energy/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Inroad Energy" />
+  <meta property="og:title" content="Inroad Energy — Clean Energy Project Developer" />
+  <meta property="og:description" content="We develop, own and operate projects that recover the energy already being wasted inside existing infrastructure — from first site visit into long-term operation." />
+  <meta property="og:url" content="https://inroad.energy/" />
+  <meta property="og:image" content="https://inroad.energy/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Industrial pipelines, with the Inroad Energy wordmark" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Inroad Energy — Clean Energy Project Developer" />
+  <meta name="twitter:description" content="We develop, own and operate projects that recover the energy already being wasted inside existing infrastructure — from first site visit into long-term operation." />
+  <meta name="twitter:image" content="https://inroad.energy/og-image.jpg" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Inroad Energy",
+    "legalName": "Inroad Energy Ltd",
+    "alternateName": "אינרוד אנרג'י בע\"מ",
+    "foundingDate": "2026-06-15",
+    "url": "https://inroad.energy/",
+    "logo": "https://inroad.energy/icon-512.png",
+    "image": "https://inroad.energy/og-image.jpg",
+    "description": "Inroad Energy develops, owns and operates projects that recover energy already being wasted inside existing industrial infrastructure.",
+    "email": "info@inroad.energy",
+    "address": { "@type": "PostalAddress", "addressCountry": "IL" },
+    "sameAs": ["https://www.linkedin.com/company/inroad-energy"],
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "contactType": "business enquiries",
+      "email": "info@inroad.energy",
+      "url": "https://inroad.energy/contact/"
+    }
+  }
+  </script>
+  <style>
+    /* ─── ARCHIVO — self-hosted variable font (300–700) ─── */
+    @font-face {
+      font-family: 'Archivo';
+      src: url('/fonts/archivo-var.woff2') format('woff2');
+      font-weight: 300 700;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:      #1B2A4A;
+      --stone:     #FAF7F1;
+      --pipeline:  #FCB504;
+      --hydro:     #2B6ED4;
+      --concrete:  #E8E5E0;
+      --gray-text: #6E6C66;
+      --pad-x:     100px;
+    }
+
+    html { overflow-x: clip; scroll-behavior: smooth; background: #0f1a2e; overscroll-behavior: none; }
+
+    body {
+      font-family: 'Archivo', sans-serif;
+      background-color: var(--stone);
+      color: var(--navy);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ─── SECTION TAG ─────────────────────────────────── */
+    .section-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gray-text);
+      margin-bottom: 20px;
+    }
+    .section-tag::before {
+      content: '';
+      width: 5px; height: 5px;
+      border-radius: 50%;
+      background: var(--hydro);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    /* ─── NAV ─────────────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: transparent;
+      border-bottom: 1px solid transparent;
+      transition: background 0.4s ease, border-color 0.4s ease;
+    }
+    nav.scrolled {
+      background: rgba(250, 247, 241, 0.95);
+      backdrop-filter: blur(12px);
+      border-bottom-color: var(--concrete);
+    }
+    .nav-inner {
+      padding: 0 60px;
+      height: 88px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-logo img { height: auto; width: auto; max-height: 96px; display: block; transition: filter 0.4s ease; }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 48px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(27,42,74,0.55);
+      text-decoration: none;
+      position: relative;
+      transition: color 0.3s ease;
+    }
+    /* chosen page in navy, the rest muted (no underline) */
+    .nav-links a:hover,
+    .nav-links a.is-current { color: var(--navy); }
+    .btn-nav-cta {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #fff !important;
+      background: var(--navy);
+      padding: 10px 22px;
+      border-radius: 100px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.25s ease, background 0.3s ease, color 0.3s ease;
+    }
+    .btn-nav-cta::after { display: none !important; }
+    .btn-nav-cta:hover { transform: scale(1.03); }
+    .btn-arrow {
+      width: 18px; height: 18px;
+      filter: brightness(0) invert(1);
+      transition: transform 0.25s ease;
+    }
+    .btn-nav-cta:hover .btn-arrow { transform: rotate(45deg); }
+
+    /* Nav over dark hero */
+    nav.over-hero .nav-links a { color: rgba(250,247,241,0.6); }
+    nav.over-hero .nav-links a:hover { color: var(--stone); }
+    nav.over-hero .nav-logo img { filter: brightness(0) invert(1); }
+    nav.over-hero .btn-nav-cta {
+      background: var(--stone);
+      color: var(--navy) !important;
+      border: none;
+    }
+    nav.over-hero .btn-nav-cta .btn-arrow { filter: none; }
+
+    /* ─── HERO ────────────────────────────────────────── */
+    #hero {
+      position: relative;
+      height: 100vh;
+      min-height: 600px;
+      overflow: hidden;
+      background: #0f1a2e;
+      padding: 0 !important;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      object-position: center 35%;
+    }
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(10,15,30,0.55) 0%, rgba(10,15,30,0.15) 40%, rgba(10,15,30,0.55) 100%);
+    }
+    .hero-navy-overlay {
+      position: absolute;
+      inset: 0;
+      background: var(--navy);
+      opacity: 0.10;
+      pointer-events: none;
+    }
+    .hero-content {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      padding: 0 var(--pad-x) 52px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+    .hero-line-wrap {
+      overflow: hidden;
+      display: block;
+    }
+    /* "energy" sits on line 1 by default; the mobile block moves it to line 2,
+       which shortens the longest line and lets the headline run much larger. */
+    .hero-w-mob { display: none; }
+
+    /* ─── HERO SCROLL CUE (mobile only) ───────────────── */
+    .hero-scroll {
+      display: none;
+      width: 44px;
+      height: 44px;
+      margin: 20px auto 0;
+      align-items: center;
+      justify-content: center;
+      color: rgba(250, 247, 241, 0.55);
+    }
+    .hero-scroll svg {
+      width: 22px;
+      height: 13px;
+      display: block;
+      animation: heroScrollNudge 2.4s ease-in-out infinite;
+    }
+    @keyframes heroScrollNudge {
+      0%, 70%, 100% { transform: translateY(0);   opacity: 0.55; }
+      35%           { transform: translateY(5px); opacity: 1; }
+    }
+    .hero-line {
+      display: block;
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                  transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    .hero-line.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .hero-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 400;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(250,247,241,0.65);
+      margin-bottom: 24px;
+    }
+    .hero-eyebrow-dot {
+      width: 5px; height: 5px;
+      border-radius: 50%;
+      background: var(--hydro);
+      display: inline-block;
+    }
+    h1 {
+      font-family: 'Archivo', sans-serif;
+      font-size: clamp(30px, 4vw, 64px);
+      font-weight: 700;
+      line-height: 1.08;
+      color: var(--stone);
+      max-width: 1100px;
+      margin-bottom: 20px;
+    }
+    .hero-sub {
+      font-size: clamp(15px, 1.4vw, 19px);
+      font-weight: 300;
+      line-height: 1.6;
+      color: rgba(250,247,241,0.65);
+      max-width: 520px;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ─── SECTIONS ────────────────────────────────────── */
+    section { padding: 100px var(--pad-x); }
+
+    /* ─── SCROLL TEXT PANELS ──────────────────────────── */
+    .text-scroll-driver {
+      height: 230vh;
+      margin-bottom: -40px;
+    }
+    .text-scroll-sticky {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      align-content: center;
+      padding: 88px var(--pad-x) 0;
+      overflow: hidden;
+      gap: 60px;
+    }
+    .text-panels-wrap {
+      position: relative;
+      height: 320px;
+    }
+    .text-panel {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      will-change: transform, opacity;
+    }
+    /* Panel 2 is taller than panel 1; this lifts its block slightly above dead
+       centre so it reads level with the graphic. Padding (not transform) — the
+       scroll script owns the inline transform. */
+    #text-panel-2 { padding-bottom: 40px; }
+
+    .energy-canvas-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: -30px;
+    }
+    #energy-canvas {
+      display: block;
+      width: 100%;
+      max-width: 400px;
+      height: auto;
+    }
+    .panel-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gray-text);
+      margin-bottom: 20px;
+      height: 20px;
+    }
+    .panel-eyebrow-dot {
+      width: 5px; height: 5px;
+      border-radius: 50%;
+      background: var(--hydro);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    .opp-heading {
+      font-size: clamp(30px, 3.2vw, 46px);
+      font-weight: 600;
+      line-height: 1.05;
+      margin-bottom: 24px;
+      max-width: 780px;
+    }
+    .opp-body {
+      font-size: 18px;
+      font-weight: 300;
+      line-height: 1.7;
+      color: var(--navy);
+      opacity: 0.65;
+      max-width: 640px;
+    }
+
+
+    /* ─── CONVICTION ─────────────────────────────────── */
+    /* The brand film runs edge to edge as a wide, low band; it is tinted navy while muted
+       and turning the sound on brings back its own colours */
+    #conviction {
+      padding: 0;
+      background: var(--navy);
+      position: relative;
+      overflow: hidden;
+    }
+    .film {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background: var(--navy);
+      --film-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+    }
+    .film-video {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      /* some clips in the source carry a 4–6px dark band at the top and bottom; scaling 1.2% clips it */
+      transform: scale(1.012);
+      filter: grayscale(1) contrast(1.05);
+      transition: filter 1.2s var(--film-ease);
+    }
+    /* navy wash over the muted film */
+    .film-tint {
+      position: absolute;
+      inset: 0;
+      background: var(--navy);
+      opacity: 0.5;
+      pointer-events: none;
+      transition: opacity 1.2s var(--film-ease);
+    }
+    /* desktop: full width at a fixed 2.2:1 ratio, lower than the film's 16:9, so it keeps the
+       same proportion on every screen width. Of the ~19.2% of the film's height trimmed,
+       2% comes off the bottom and ~17.2% off the top (2 / 19.2 → position 89.6%) */
+    @media (min-width: 861px) {
+      .film { aspect-ratio: 2.2 / 1; }
+      .film-tint { opacity: 0.56; }
+      .film-video { object-position: 50% 89.6%; }
+    }
+    .film.is-sound .film-video { filter: none; }
+    .film.is-sound .film-tint { opacity: 0; }
+    .film-hit {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      background: transparent;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+    }
+    /* sound cue: centred while muted, a small icon in the corner once the sound is on */
+    .film-sound {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      height: 46px;
+      padding: 0 22px 0 18px;
+      border-radius: 100px;
+      background: rgba(250,247,241,0.08);
+      border: 1px solid rgba(250,247,241,0.4);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: var(--stone);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      pointer-events: none;
+      transition: background 0.3s ease, border-color 0.3s ease, opacity 0.4s ease;
+    }
+    .film:hover .film-sound { background: rgba(250,247,241,0.16); border-color: rgba(250,247,241,0.7); }
+    .film-icon-on { display: none; }
+    .film.is-sound .film-sound {
+      left: auto; top: auto; right: 24px; bottom: 24px;
+      transform: none;
+      height: 38px;
+      padding: 0 11px;
+      background: rgba(15,26,46,0.45);
+      border-color: rgba(250,247,241,0.25);
+    }
+    .film.is-sound .film-icon-on { display: block; }
+
+    /* desktop call to watch: big words either side of a glass play button */
+    .film-cta { display: none; }
+    @media (min-width: 861px) {
+      .film-cta {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: clamp(20px, 2.6vw, 44px);
+        color: var(--stone);
+        pointer-events: none;
+        transition: opacity 0.5s ease, transform 0.6s var(--film-ease);
+      }
+      .film-cta-word {
+        position: relative;
+        font-size: clamp(44px, 5vw, 92px);
+        font-weight: 500;
+        line-height: 1;
+        letter-spacing: -0.035em;
+        text-transform: uppercase;
+      }
+      /* the L–A pair in PLAY closes up more than VIDEO's letters, so it gets a little air */
+      .film-cta-word--play { letter-spacing: 0; }
+      .film-cta-meta {
+        position: absolute;
+        left: 0.2em;
+        bottom: 100%;
+        margin-bottom: 10px;
+        font-size: 12px;
+        font-weight: 500;
+        letter-spacing: 0.14em;
+        white-space: nowrap;
+      }
+      .film-cta-meta--end {
+        left: auto;
+        right: 0.1em;
+        bottom: auto;
+        top: 100%;
+        margin: 12px 0 0;
+      }
+      .film-cta-pill {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: clamp(112px, 9.5vw, 170px);
+        height: clamp(56px, 4.8vw, 84px);
+        border-radius: 100px;
+        background: rgba(250,247,241,0.1);
+        border: 1px solid rgba(250,247,241,0.45);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        transition: background 0.35s ease, border-color 0.35s ease, color 0.35s ease, transform 0.5s var(--film-ease);
+      }
+      .film:hover .film-cta-pill {
+        background: var(--stone);
+        border-color: var(--stone);
+        color: var(--navy);
+        transform: scale(1.04);
+      }
+      /* the small sound pill is the phone cue; on desktop it only returns as the corner icon */
+      .film-sound { opacity: 0; }
+      .film.is-sound .film-sound { opacity: 1; }
+      .film.is-sound .film-cta { opacity: 0; transform: scale(0.97); }
+    }
+    .film.is-sound .film-icon-off { display: none; }
+    .film.is-sound .film-sound-label { display: none; }
+
+    /* ─── WHAT WE DO ──────────────────────────────────── */
+    #what-we-do {
+      padding: 157px var(--pad-x) 70px;
+    }
+    .what-header {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: end;
+      margin-bottom: 60px;
+    }
+    .what-header h2 {
+      font-size: clamp(34px, 3.3vw, 54px);
+      font-weight: 600;
+      line-height: 1.08;
+      margin: 16px 0 0;
+    }
+    .h2-line2 {
+      display: inline-flex;
+      align-items: center;
+    }
+    .h2-yellow-bar {
+      display: inline-block;
+      height: 2.5px;
+      background: var(--pipeline);
+      width: 0;
+      flex-shrink: 0;
+      border-radius: 2px;
+      margin-right: 0;
+      vertical-align: middle;
+      position: relative;
+      top: -2px;
+    }
+    .what-header-body {
+      font-size: 17px;
+      font-weight: 300;
+      line-height: 1.7;
+      color: var(--navy);
+      opacity: 0.65;
+      align-self: end;
+    }
+    .what-we-do-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 88px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--navy);
+      opacity: 0.65;
+      transition: opacity 0.25s;
+    }
+    .what-we-do-link:hover { opacity: 1; }
+    .what-we-do-arrow {
+      width: 16px;
+      height: 16px;
+      transition: transform 0.25s;
+      filter: brightness(0);
+    }
+    .what-we-do-link:hover .what-we-do-arrow { transform: rotate(45deg); }
+    .process-items {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 56px;
+    }
+    .process-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      cursor: default;
+      transition: transform 0.3s ease;
+    }
+    .process-item:hover { transform: translateY(-5px); }
+    .process-item-dot { display: none; }
+    .process-item-num {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      color: var(--gray-text);
+      margin-bottom: 12px;
+    }
+    .process-item-content { min-width: 0; }
+    .process-item-title {
+      font-size: clamp(18px, 1.8vw, 28px);
+      font-weight: 500;
+      color: var(--navy);
+      line-height: 1.1;
+      margin-bottom: 14px;
+    }
+    .process-item-body {
+      font-size: 18px;
+      font-weight: 300;
+      line-height: 1.7;
+      color: rgba(27,42,74,0.65);
+    }
+
+    /* ─── ENERGY STREAMS ──────────────────────────────── */
+    #why-now {
+      padding: 86px 0 100px;
+      background: var(--stone);
+    }
+    .why-now-inner {
+      background: var(--navy);
+      margin: 0 100px;
+      padding: 80px 94px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    .why-now-heading {
+      font-size: clamp(28px, 3vw, 48px);
+      font-weight: 600;
+      line-height: 1.1;
+      color: var(--stone);
+      max-width: 680px;
+      margin: 16px 0 28px;
+    }
+    .why-now-body {
+      font-size: 18px;
+      font-weight: 300;
+      line-height: 1.75;
+      color: var(--stone);
+      opacity: 0.6;
+      max-width: 880px;
+    }
+
+    #focus {
+      padding: 80px var(--pad-x) 79px;
+    }
+    .focus-header {
+      margin-bottom: 48px;
+    }
+    .focus-heading {
+      font-size: clamp(38px, 3.8vw, 54px);
+      white-space: nowrap;
+      font-weight: 600;
+      line-height: 1.08;
+      margin-top: 16px;
+    }
+    .focus-body {
+      font-size: 16px;
+      font-weight: 300;
+      line-height: 1.7;
+      color: var(--navy);
+      opacity: 0.65;
+      align-self: end;
+    }
+    .streams-note {
+      font-size: 32px;
+      font-weight: 600;
+      color: var(--navy);
+      margin-top: 0;
+      max-width: 75%;
+      line-height: 1.3;
+    }
+    .streams-gallery {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .streams-item {
+      opacity: 0;
+      transform: translateY(28px);
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+      aspect-ratio: 3 / 4;
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .streams-item.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .streams-item.visible:hover {
+      transform: translateY(-8px);
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 24px 48px rgba(10,15,30,0.15);
+      z-index: 2;
+    }
+    .streams-item img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: grayscale(0.6) brightness(0.75);
+      transition: filter 0.5s ease, transform 0.4s ease;
+    }
+    .streams-item::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(27,42,74,0.28);
+      transition: opacity 0.5s ease;
+      pointer-events: none;
+    }
+    .streams-item:hover::after { opacity: 0; }
+    .streams-item:hover img {
+      filter: grayscale(0) brightness(1);
+      transform: scale(1.04);
+    }
+    .streams-item-label {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      z-index: 2;
+      padding: 60px 22px 22px;
+      background: linear-gradient(to top, rgba(10,15,30,0.75) 0%, transparent 100%);
+      font-size: 17px;
+      font-weight: 600;
+      color: #fff;
+      line-height: 1.25;
+    }
+
+    /* ─── CLOSING CTA ─────────────────────────────────── */
+    #cta {
+      background: var(--navy);
+      padding: 58px var(--pad-x);
+    }
+    .cta-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 60px;
+    }
+    .cta-left { flex: 1; }
+    .cta-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+      flex-shrink: 0;
+      padding-bottom: 6px;
+    }
+    .cta-sub {
+      font-size: 17px;
+      font-weight: 300;
+      letter-spacing: 0.01em;
+      color: var(--stone);
+      opacity: 0.6;
+      margin-bottom: 16px;
+      line-height: 1.7;
+    }
+    .cta-headline {
+      font-size: clamp(28px, 2.8vw, 40px);
+      font-weight: 500;
+      color: var(--stone);
+      line-height: 1.0;
+    }
+    .cta-headline-link {
+      font-size: clamp(28px, 2.8vw, 40px);
+      font-weight: 500;
+      color: var(--stone);
+      line-height: 1.0;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      transition: opacity 0.2s;
+    }
+    .cta-headline-link:hover { opacity: 0.75; }
+    .cta-arrow-img { width: 28px; height: 28px; filter: brightness(0) invert(1); transition: transform 0.25s ease; }
+    .cta-headline-link:hover .cta-arrow-img { transform: rotate(45deg); }
+    .cta-contact {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .cta-contact-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 18px;
+      font-weight: 300;
+      color: var(--stone);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .cta-contact-item:hover { opacity: 0.75; }
+    .btn-filled {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--navy);
+      background: var(--stone);
+      padding: 14px 28px;
+      border-radius: 100px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: transform 0.25s ease, background 0.25s ease;
+    }
+    .btn-filled:hover { transform: scale(1.03); background: #fff; }
+    .btn-filled .btn-arrow {
+      width: 18px; height: 18px;
+      filter: none;
+      transition: transform 0.25s ease;
+    }
+    .btn-filled:hover .btn-arrow { transform: rotate(45deg); }
+
+    /* ─── FOOTER ──────────────────────────────────────── */
+    footer { background: var(--navy); padding: 0px 60px; display: flex; align-items: center; justify-content: space-between; border-top: 1px solid rgba(250,247,241,0.08); }
+    .footer-logo { height: auto; width: auto; max-height: 86px; display: block; filter: brightness(0) invert(1); }
+    .footer-copy { font-size: 13px; color: rgba(250,247,241,0.6); }
+
+    /* ─── CTA background image ───────────────────────── */
+    #cta { position: relative; }
+    #cta::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url('/energy%20flow.jpg') center/cover no-repeat;
+      filter: grayscale(100%);
+      opacity: 0.12;
+      pointer-events: none;
+    }
+    .cta-inner { position: relative; }
+
+    /* ─── HAMBURGER ──────────────────────────────────── */
+    .nav-hamburger {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      gap: 5px;
+      width: 40px;
+      height: 40px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+      z-index: 200;
+    }
+    .nav-hamburger span {
+      display: block;
+      width: 24px;
+      height: 1.5px;
+      background: var(--navy);
+      border-radius: 2px;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+      transform-origin: center;
+    }
+    nav.over-hero .nav-hamburger span { background: var(--stone); }
+    nav.menu-open .nav-hamburger span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+    nav.menu-open .nav-hamburger span:nth-child(2) { opacity: 0; }
+    nav.menu-open .nav-hamburger span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 160;
+      background: var(--stone);
+      flex-direction: column;
+      justify-content: center;
+      padding: 100px 40px 120px;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu-close {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      width: 44px;
+      height: 44px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      color: var(--navy);
+      line-height: 1;
+    }
+    .mobile-menu ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .mobile-menu ul li a {
+      font-size: 26px;
+      font-weight: 500;
+      color: var(--navy);
+      text-decoration: none;
+      letter-spacing: -0.01em;
+      line-height: 1.3;
+      display: block;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--concrete);
+      transition: color 0.2s;
+    }
+    .mobile-menu ul li:last-child a { border-bottom: none; }
+    .mobile-menu ul li a:hover { color: var(--hydro); }
+    .mobile-menu-cta {
+      margin-top: 40px;
+    }
+    .mobile-menu-cta a {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #fff;
+      background: var(--navy);
+      padding: 14px 28px;
+      border-radius: 100px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* ─── MOBILE ──────────────────────────────────────── */
+    @media (max-width: 1200px) {
+      /* Nav collapses here: below ~1200px the 5 links + button crowd the logo */
+      .nav-links { display: none; }
+      .nav-hamburger { display: flex; }
+}
+
+    @media (max-width: 1024px) {
+      :root { --pad-x: 48px; }
+      .stat-item { padding: 40px 48px; }
+    }
+    @media (max-width: 860px) {
+      :root { --pad-x: 24px; }
+
+      /* Nav */
+      .nav-inner { padding: 20px 28px 0; height: 88px; }
+
+      /* Hero */
+      /* dvh tracks the visible area as the address bar collapses, so the hero
+         always fills the screen. The vh line is the fallback for old browsers. */
+      #hero { height: 100vh; height: 100dvh; min-height: 0; }
+      /* Split as "Turning wasted / energy into power." — the shorter longest
+         line lets the type run ~25% larger and still hold two lines. */
+      .hero-w-desk { display: none; }
+      .hero-w-mob  { display: inline; }
+      h1 { font-size: min(46px, calc(11vw - 6px)); }
+      .desktop-br { display: none; }
+      /* the cue below the headline lifts it clear of the home indicator
+         and gives the type something to sit on */
+      .hero-content { padding: 0 28px 40px; }
+      .hero-scroll { display: flex; }
+
+      /* Scroll panels — sticky on mobile, canvas on top */
+      .text-scroll-driver {
+        height: 200vh;
+        margin-bottom: 0;
+        /* Plain stone: the old navy gradient showed as a strip below the
+           sticky panel once the panel stopped at the viewport bottom. */
+        background: var(--stone);
+      }
+      /* Sits below the fixed nav rather than under it, so the panel reads as a
+         full screen and its contents centre between the nav and the bottom. */
+      .text-scroll-sticky {
+        position: sticky;
+        top: 88px;
+        height: calc(100svh - 88px);
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto;
+        align-content: center;
+        align-items: center;
+        /* top padding only — nudges the centred group down without making
+           the section any taller */
+        padding: 56px 24px 0;
+        gap: 0;
+        overflow: hidden;
+        background: var(--stone);
+      }
+      .energy-canvas-wrap {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding-bottom: 24px;
+        order: -1;
+      }
+      #energy-canvas { max-width: 320px; height: auto; }
+      .text-panels-wrap { position: relative; height: 240px; }
+      .text-panel { position: absolute; top: 0; bottom: auto; left: 0; right: 0; display: block; }
+      #text-panel-2 { margin-top: 0; padding-bottom: 0; }
+
+      /* Sections padding */
+      section { padding: 60px var(--pad-x); }
+      /* phones: the film alone, edge to edge — no navy band (locked; later tweaks are desktop only) */
+      #conviction { padding: 0; }
+      .film { border-radius: 0; }
+
+      /* The navy band spans the page width, keeping the standard side gap */
+      #why-now { padding: 48px 0 56px; }
+      .why-now-inner { margin: 0 var(--pad-x); padding: 48px 24px; }
+      /* let the heading wrap naturally instead of breaking mid-phrase */
+      .why-now-br { display: none; }
+
+      /* Film runs edge to edge on phones */
+      .film-sound { height: 36px; padding: 0 16px 0 13px; font-size: 10px; gap: 8px; }
+      /* subtitles span most of the width on phones, so the icon goes up top */
+      .film.is-sound .film-sound { top: 12px; bottom: auto; right: 12px; height: 34px; padding: 0 10px; }
+
+      /* What we do — the 157px desktop top padding has ID specificity, so the
+         generic `section` rule never reached it on phones. */
+      #what-we-do { padding: 104px var(--pad-x) 60px; }
+      .what-header { grid-template-columns: 1fr; gap: 20px; margin-bottom: 84px; }
+      /* the link to the What We Do page sits closer to the last card */
+      .what-we-do-link { margin-top: 50px; }
+      .what-header h2 { font-size: 34px; }
+      .process-items { grid-template-columns: 1fr; gap: 64px; }
+      .process-item-title { font-size: 26px; }
+
+      /* Focus */
+      .focus-header { grid-template-columns: 1fr; }
+      .focus-heading { font-size: 30px; white-space: nowrap; }
+      .streams-gallery { grid-template-columns: 1fr 1fr; gap: var(--pad-x); }
+      .streams-item { aspect-ratio: 4/3; }
+      .streams-item:hover { transform: none; box-shadow: none; }
+      .streams-item:hover::after { opacity: 1; }
+      .streams-item:hover img { filter: grayscale(0.6) brightness(0.75); transform: none; }
+
+      /* CTA */
+      .cta-inner { flex-direction: column; align-items: flex-start; gap: 40px; }
+      .cta-right { align-items: flex-start; }
+
+      /* Footer */
+      footer { flex-direction: column; gap: 20px; text-align: center; padding: 36px 24px; }
+      .footer-right { flex-direction: column; gap: 12px; }
+    
+      /* ─── TOUCH TARGETS ───────────────────────────────
+         Fingertip-sized tap areas. Padding only — type size,
+         colour and desktop layout are untouched. */
+      .footer-copy a { display: inline-block; padding: 9px 6px; }
+      .cta-contact-item { padding: 7px 0; }
+      .cta-headline-link { padding: 6px 0; }
+      .what-we-do-link { padding: 11px 0; }
+      .audience-cta { padding: 9px 0; }
+      .nav-links a, .mobile-menu ul li a { padding-top: 10px; padding-bottom: 10px; }
+      .team-linkedin { padding: 9px; margin: -9px; }
+
+      /* ─── HEADING LEADING (mobile) ────────────────────
+         Desktop runs 1.05–1.1, which is right for large type but too
+         tight once headings drop to phone sizes. */
+      h1, .page-header h1, .contact-inner h1, .legal-header h1,
+      .opp-heading, .what-header h2, .why-now-heading,
+      .stage-headline, .audience-heading, .streams-note,
+      .process-item-title, .philosophy-headline { line-height: 1.2; }
+
+
+      /* ─── FOOTER (mobile) ─────────────────────────────
+         Tighter stacking, slightly larger mark. Tap areas kept. */
+      #cta { padding: 34px var(--pad-x) 28px; }
+      .cta-inner { gap: 22px; }
+      .cta-contact { gap: 8px; }
+      .cta-right { padding-bottom: 0; }
+      footer { gap: 4px; padding: 12px 24px 18px; }
+      .footer-logo { max-height: 104px; }
+      .footer-copy { font-size: 12px; line-height: 1.45; }
+      .footer-copy a { padding: 7px 5px; }
+
+    }
+    @media (max-width: 500px) {
+      /* h1 size is handled by the fluid rule in the 860px block above */
+      .opp-heading { font-size: 26px; }
+      .streams-gallery { grid-template-columns: 1fr; }
+      .streams-item { aspect-ratio: 16/9; }
+      .cta-headline { font-size: 36px; }
+    }
+  
+    /* ─── OPTICAL TAG SPACING — uniform 26px cap-to-baseline gap ─── */
+    .section-tag, .panel-eyebrow { margin-bottom: 0; }
+    .opp-heading      { margin-top: 0; }
+    #what-we-do .what-header h2  { margin-top: 0; }
+    .why-now-heading  { margin-top: calc(36.8px - 0.244em); }
+
+    /* ─── KEYBOARD FOCUS (WCAG 2.4.7) ─────────────────── */
+    a:focus-visible,
+    button:focus-visible {
+      outline: 3px solid var(--hydro);
+      outline-offset: 3px;
+      border-radius: 2px;
+    }
+    nav.over-hero a:focus-visible,
+    #conviction a:focus-visible,
+    #why-now a:focus-visible,
+    #cta a:focus-visible,
+    footer a:focus-visible,
+    .mobile-menu a:focus-visible {
+      outline-color: var(--pipeline);
+    }
+
+    /* ─── REDUCED MOTION (WCAG 2.2.2 / 2.3.3) ─────────── */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      /* Looping hero video is replaced by its still poster */
+      #hero-video { display: none; }
+      #hero {
+        background: url('/hero-poster.jpg') center 35%/cover no-repeat, #0f1a2e;
+      }
+      .hero-line { opacity: 1; transform: none; }
+      .streams-item { opacity: 1; transform: none; }
+      /* the cue stays visible, it just stops nudging */
+      .hero-scroll svg { animation: none; opacity: 0.7; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── NAV ─────────────────────────────────────────── -->
+  <nav id="main-nav">
+    <div class="nav-inner">
+      <a class="nav-logo" href="/"><img src="/logo.png" alt="Inroad Energy" /></a>
+      <ul class="nav-links">
+        <li><a href="/what-we-do/">What We Do</a></li>
+        <li><a href="/who-we-work-with/">Who We Work With</a></li>
+        <li><a href="/about/">Who We Are</a></li>
+        <li><a href="/resources/">Resources</a></li>
+        <li><a href="/contact/" class="btn-nav-cta">Contact Us <img class="btn-arrow" src="/right-up.png" alt="" /></a></li>
+      </ul>
+      <button class="nav-hamburger" id="nav-hamburger" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ── MOBILE MENU ─────────────────────────────────── -->
+  <div class="mobile-menu" id="mobile-menu">
+    <button class="mobile-menu-close" id="mobile-menu-close" aria-label="Close menu">✕</button>
+    <ul>
+      <li><a href="/what-we-do/" class="mobile-nav-link">What We Do</a></li>
+      <li><a href="/who-we-work-with/" class="mobile-nav-link">Who We Work With</a></li>
+      <li><a href="/about/" class="mobile-nav-link">Who We Are</a></li>
+      <li><a href="/resources/" class="mobile-nav-link">Resources</a></li>
+    </ul>
+    <div class="mobile-menu-cta">
+      <a href="/contact/" class="mobile-nav-link">Contact Us <img class="btn-arrow" src="/right-up.png" alt="" style="filter:brightness(0) invert(1);width:16px;height:16px;" /></a>
+    </div>
+  </div>
+
+  <!-- ── HERO ────────────────────────────────────────── -->
+  <section id="hero">
+    <div class="hero-sticky">
+      <video class="hero-bg" id="hero-video" autoplay muted playsinline loop poster="/hero-poster.jpg">
+        <!-- Phones get a harder-compressed cut, 5.8MB instead of 8.5. It stays at
+             1920x1080: a phone crops this to portrait and then upscales it about
+             twofold, so dropping the resolution showed as visible pixelation even
+             though a still frame at CSS size looked fine. -->
+        <source src="/hero-mobile.mp4" media="(max-width: 768px)" type="video/mp4" />
+        <source src="/hero-web.mp4" type="video/mp4" />
+      </video>
+      <div class="hero-navy-overlay"></div>
+      <div class="hero-scrim"></div>
+      <div class="hero-content">
+        <h1>
+          <span class="hero-line-wrap"><span class="hero-line">Turning wasted<span class="hero-w-desk"> energy</span></span></span>
+          <span class="hero-line-wrap"><span class="hero-line" style="transition-delay:0.15s"><span class="hero-w-mob">energy </span>into power.</span></span>
+        </h1>
+        <a class="hero-scroll" href="#text-scroll-driver" aria-label="Scroll to content">
+          <svg viewBox="0 0 24 14" fill="none" aria-hidden="true">
+            <path d="M2 2L12 12L22 2" stroke="currentColor" stroke-width="1.5"
+                  stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── SCROLL TEXT PANELS ── -->
+  <div class="text-scroll-driver" id="text-scroll-driver">
+    <div class="text-scroll-sticky">
+      <div class="text-panels-wrap">
+        <div class="text-panel" id="text-panel-1">
+          <h2 class="opp-heading">The energy is already there.</h2>
+          <p class="opp-body">Significant energy is wasted daily across existing infrastructure, including gas pipelines, water networks, and industrial facilities.</p>
+        </div>
+        <div class="text-panel" id="text-panel-2">
+          <h2 class="opp-heading">We capture and reuse it.</h2>
+          <p class="opp-body">What's missing isn't the technology — it's the developer. We stand between proven technology and wasted energy, developing the project and operating it for the long term.</p>
+        </div>
+      </div>
+      <div class="energy-canvas-wrap">
+        <canvas id="energy-canvas" width="420" height="420"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── CONVICTION ──────────────────────────────────── -->
+  <section id="conviction">
+    <div class="film" id="film">
+      <video id="film-video" class="film-video" muted playsinline loop preload="none"
+             poster="/film-poster.jpg?v=3"
+             data-src-web="/film-web.mp4" data-src-mobile="/film-mobile.mp4"
+             aria-label="Inroad Energy: how we recover wasted energy at gas pressure reduction stations"></video>
+      <span class="film-tint" aria-hidden="true"></span>
+      <div class="film-cta" aria-hidden="true">
+        <span class="film-cta-word film-cta-word--play"><span class="film-cta-meta">[ 01:06 ]</span>Play</span>
+        <span class="film-cta-pill">
+          <svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.2-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" fill="currentColor"/></svg>
+        </span>
+        <span class="film-cta-word">Video<span class="film-cta-meta film-cta-meta--end">With sound</span></span>
+      </div>
+      <button type="button" class="film-hit" id="film-hit" aria-label="Play the film with sound"></button>
+      <span class="film-sound" id="film-sound" aria-hidden="true">
+        <svg class="film-icon-off" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="m22 9-6 6M16 9l6 6"/></svg>
+        <svg class="film-icon-on" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>
+        <span class="film-sound-label">Watch with sound</span>
+      </span>
+    </div>
+  </section>
+
+  <!-- ── WHAT WE DO ───────────────────────────────────── -->
+  <section id="what-we-do">
+    <div class="what-header">
+      <div>
+        <h2>From opportunity<br><span class="h2-line2"><span class="h2-yellow-bar" id="what-yellow-bar"></span>to operating asset.</span></h2>
+      </div>
+    </div>
+    <div class="process-items">
+      <div class="process-item">
+        <div class="process-item-dot"></div>
+        <span class="process-item-num">01</span>
+        <div class="process-item-content">
+          <div class="process-item-title">Originate</div>
+          <p class="process-item-body">We find infrastructure that's wasting energy and the right technology to capture it — and bring the two together.</p>
+        </div>
+      </div>
+      <div class="process-item">
+        <div class="process-item-dot"></div>
+        <span class="process-item-num">02</span>
+        <div class="process-item-content">
+          <div class="process-item-title">Develop</div>
+          <p class="process-item-body">The full development process — permitting, engineering, financing and contracts, at zero cost to the asset owner.</p>
+        </div>
+      </div>
+      <div class="process-item">
+        <div class="process-item-dot"></div>
+        <span class="process-item-num">03</span>
+        <div class="process-item-content">
+          <div class="process-item-title">Operate</div>
+          <p class="process-item-body">Every project is run and maintained for its full operating life — with our own equity at stake, and incentives tied to performance.</p>
+        </div>
+      </div>
+    </div>
+    <a href="/what-we-do/" class="what-we-do-link">What we do <img src="/right-up.png" alt="" class="what-we-do-arrow" /></a>
+  </section>
+
+  <!-- ── WHY NOW ─────────────────────────────────────── -->
+  <section id="why-now">
+    <div class="why-now-inner">
+      <span class="section-tag" style="color:rgba(250,247,241,0.6)">Why Now</span>
+      <h2 class="why-now-heading fade-up">The technology is ready. <br class="why-now-br">Most of it still undeployed.</h2>
+      <p class="why-now-body fade-up" style="transition-delay:0.12s">Energy demand is outpacing supply faster than grids can keep up — right as the technology to recover wasted energy has reached commercial maturity: proven in operation, financeable on its own economics, and still largely untapped outside a handful of markets.</p>
+    </div>
+  </section>
+
+  <!-- ── CLOSING CTA ──────────────────────────────────── -->
+  <div id="site-cta"></div>
+  <script src="/cta.js"></script>
+
+  <!-- ── FOOTER ───────────────────────────────────────── -->
+  <div id="site-footer"></div>
+  <script src="/footer.js"></script>
+
+  <script>
+    // Scroll-driven text panels + energy canvas
+    const textDriver = document.getElementById('text-scroll-driver');
+    const panel1 = document.getElementById('text-panel-1');
+    const panel2 = document.getElementById('text-panel-2');
+    const energyCanvas = document.getElementById('energy-canvas');
+
+    const isMobile = () => window.innerWidth <= 860;
+    // Honours the OS-level "reduce motion" setting: no looping video, no
+    // continuously animating canvas, no progressive text reveal.
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (textDriver && panel1 && panel2 && energyCanvas) {
+      panel2.style.opacity = '0';
+      panel2.style.transform = 'translateY(24px)';
+
+      // ── Canvas setup ──
+      const ctx = energyCanvas.getContext('2d');
+      const W = 420, H = 420, CX = 210, CY = 210;
+      const N = 110;
+      let captureT = 0, targetCaptureT = 0, tick = 0;
+      let particles = [];
+      // The loop idles while the graphic is off-screen — it costs battery on
+      // phones otherwise. It picks straight back up when scrolled into view.
+      let canvasOnScreen = true;
+
+      function initParticles() {
+        particles = [];
+        for (let i = 0; i < N; i++) {
+          const angle = (i / N) * Math.PI * 2;
+          particles.push({
+            angle: angle + (Math.random() - 0.5) * 0.35,
+            speed: 0.35 + Math.random() * 0.5,
+            size:  1.8 + Math.random() * 2.4,
+            opacity: 0.5 + Math.random() * 0.5,
+            phase: Math.random() * Math.PI * 2,
+            maxR: 210 + Math.random() * 70,
+          });
+        }
+      }
+
+      function lerp(a, b, t) { return a + (b - a) * t; }
+
+      function drawCanvas() {
+        tick += 0.016;
+        captureT += (targetCaptureT - captureT) * 0.045;
+
+        ctx.clearRect(0, 0, W, H);
+
+        const outerR = 42, innerR = 28;
+
+        // Glow halo
+        const grd = ctx.createRadialGradient(CX, CY, 0, CX, CY, outerR * 3);
+        grd.addColorStop(0, `rgba(252,181,4,${0.10 + captureT * 0.18})`);
+        grd.addColorStop(1, 'rgba(252,181,4,0)');
+        ctx.beginPath();
+        ctx.arc(CX, CY, outerR * 3, 0, Math.PI * 2);
+        ctx.fillStyle = grd;
+        ctx.fill();
+
+        // Outer ring
+        ctx.beginPath();
+        ctx.arc(CX, CY, outerR, 0, Math.PI * 2);
+        ctx.strokeStyle = `rgba(27,42,74,${lerp(0.2, 0.55, captureT)})`;
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        // Inner circle — fills with yellow as captureT rises
+        ctx.beginPath();
+        ctx.arc(CX, CY, innerR, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(252,181,4,${lerp(0.12, 0.85, captureT)})`;
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(27,42,74,0.7)';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        // Spokes
+        for (let i = 0; i < 4; i++) {
+          const a = (i / 4) * Math.PI * 2;
+          ctx.beginPath();
+          ctx.moveTo(CX + Math.cos(a) * 7, CY + Math.sin(a) * 7);
+          ctx.lineTo(CX + Math.cos(a) * innerR, CY + Math.sin(a) * innerR);
+          ctx.strokeStyle = `rgba(27,42,74,${lerp(0.3, 0.5, captureT)})`;
+          ctx.lineWidth = 1;
+          ctx.stroke();
+        }
+
+        // Particles
+        for (let i = 0; i < N; i++) {
+          const p = particles[i];
+          const t = tick * p.speed + p.phase;
+          const a = p.angle + tick * 0.035;
+          let r, alpha;
+
+          if (captureT < 0.5) {
+            // Waste: radiate outward and fade
+            const cycle = ((t % (Math.PI * 2)) / (Math.PI * 2) + 1) % 1;
+            r = lerp(outerR + 8, p.maxR, cycle);
+            const fadeFraction = (r - outerR - 8) / (p.maxR - outerR - 8);
+            alpha = p.opacity * (1 - fadeFraction) * (1 - captureT * 1.8);
+          } else {
+            // Capture: converge inward
+            const cT = (captureT - 0.5) * 2;
+            const cycle = ((t % (Math.PI * 2)) / (Math.PI * 2) + 1) % 1;
+            r = lerp(p.maxR * 0.65, outerR + 5, cycle);
+            const fadeFraction = 1 - (r - outerR - 5) / (p.maxR * 0.65 - outerR - 5);
+            alpha = p.opacity * fadeFraction * cT;
+          }
+
+          const x = CX + Math.cos(a) * r;
+          const y = CY + Math.sin(a) * r;
+          ctx.beginPath();
+          ctx.arc(x, y, p.size, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(252,181,4,${Math.max(0, Math.min(1, alpha))})`;
+          ctx.fill();
+        }
+
+        // Capture mode: converging lines
+        if (captureT > 0.5) {
+          const lt = (captureT - 0.5) * 2;
+          for (let i = 0; i < N; i += 3) {
+            const p = particles[i];
+            const a = p.angle + tick * 0.035;
+            ctx.beginPath();
+            ctx.moveTo(CX + Math.cos(a) * p.maxR * 0.55, CY + Math.sin(a) * p.maxR * 0.55);
+            ctx.lineTo(CX + Math.cos(a) * outerR, CY + Math.sin(a) * outerR);
+            ctx.strokeStyle = `rgba(252,181,4,${lt * 0.1})`;
+            ctx.lineWidth = 0.8;
+            ctx.stroke();
+          }
+        }
+
+        // Reuse mode: hydro-blue particles flow outward in 4 organized beams
+        if (captureT > 0.72) {
+          const rt = (captureT - 0.72) / 0.28;
+          for (let b = 0; b < 4; b++) {
+            const ba = (b / 4) * Math.PI * 2 + Math.PI * 0.25;
+            // Beam guide line — faint
+            const beamEnd = 175;
+            ctx.beginPath();
+            ctx.moveTo(CX + Math.cos(ba) * (outerR + 8), CY + Math.sin(ba) * (outerR + 8));
+            ctx.lineTo(CX + Math.cos(ba) * beamEnd, CY + Math.sin(ba) * beamEnd);
+            ctx.strokeStyle = `rgba(43,110,212,${rt * 0.12})`;
+            ctx.lineWidth = 0.7;
+            ctx.stroke();
+            // Dots flowing outward
+            for (let d = 0; d < 5; d++) {
+              const cycle = ((tick * 0.42 + d / 5) % 1);
+              const beamR = lerp(outerR + 10, beamEnd, cycle);
+              const dotAlpha = rt * 0.75 * Math.sin(cycle * Math.PI);
+              ctx.beginPath();
+              ctx.arc(
+                CX + Math.cos(ba) * beamR,
+                CY + Math.sin(ba) * beamR,
+                lerp(3.2, 1, cycle),
+                0, Math.PI * 2
+              );
+              ctx.fillStyle = `rgba(43,110,212,${Math.max(0, dotAlpha)})`;
+              ctx.fill();
+            }
+          }
+        }
+
+        if (!prefersReducedMotion && canvasOnScreen) requestAnimationFrame(drawCanvas);
+      }
+
+      initParticles();
+      new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          var wasOn = canvasOnScreen;
+          canvasOnScreen = e.isIntersecting;
+          if (canvasOnScreen && !wasOn && !prefersReducedMotion) drawCanvas();
+        });
+      }, { threshold: 0 }).observe(energyCanvas);
+
+      // Reduced motion: render a single settled frame instead of looping.
+      if (prefersReducedMotion) captureT = targetCaptureT = 1;
+      drawCanvas();
+
+      // ── Scroll update ──
+      function updateTextPanels() {
+        const rect = textDriver.getBoundingClientRect();
+        const total = textDriver.offsetHeight - window.innerHeight;
+        const scrolled = Math.max(0, -rect.top);
+        const progress = Math.min(1, scrolled / total);
+
+        const t1 = Math.max(0, Math.min(1, (progress - 0.25) / 0.3));
+        // Panel 2 settles into its centered resting position early (by ~62% of the
+        // scroll) so it reads as vertically centered for most of the time it's visible.
+        const t2 = Math.max(0, Math.min(1, (progress - 0.45) / 0.17));
+        panel1.style.opacity = 1 - t1;
+        panel1.style.transform = `translateY(${-t1 * 24}px)`;
+        panel2.style.opacity = t2;
+        panel2.style.transform = `translateY(${(1 - t2) * 24}px)`;
+
+        // Canvas: switch to capture as panel 2 comes in
+        targetCaptureT = Math.max(0, Math.min(1, (progress - 0.48) / 0.25));
+      }
+      window.addEventListener('scroll', updateTextPanels, { passive: true });
+      updateTextPanels();
+    }
+
+    // Scroll-driven yellow bar in what-we-do heading
+    const whatYellowBar = document.getElementById('what-yellow-bar');
+    const whatSection = document.getElementById('what-we-do');
+    if (whatYellowBar && whatSection) {
+      const BAR_MAX = isMobile() ? 18 : 56;
+      const BAR_MARGIN = isMobile() ? 10 : 18;
+      function updateYellowBar() {
+        const rect = whatSection.getBoundingClientRect();
+        const progress = Math.max(0, Math.min(1, (window.innerHeight - rect.top) / (window.innerHeight * 0.6)));
+        const w = progress * BAR_MAX;
+        whatYellowBar.style.width = w + 'px';
+        whatYellowBar.style.marginRight = w > 0 ? BAR_MARGIN + 'px' : '0';
+      }
+      window.addEventListener('scroll', updateYellowBar, { passive: true });
+      updateYellowBar();
+    }
+
+    // Brand film: loads and plays muted only while in view; a click restarts it with sound
+    const film = document.getElementById('film');
+    const filmVideo = document.getElementById('film-video');
+    const filmHit = document.getElementById('film-hit');
+    if (film && filmVideo && filmHit) {
+      let filmLoaded = false;
+      let filmInView = false;
+      function loadFilm() {
+        if (filmLoaded) return;
+        filmLoaded = true;
+        const mobile = window.matchMedia('(max-width: 768px)').matches;
+        filmVideo.src = mobile ? filmVideo.dataset.srcMobile : filmVideo.dataset.srcWeb;
+      }
+      function setSound(on) {
+        filmVideo.muted = !on;
+        film.classList.toggle('is-sound', on);
+        filmHit.setAttribute('aria-label', on ? 'Mute the film' : 'Play the film with sound');
+      }
+      // Reduced motion: no autoplay; the poster waits for a click
+      if (!prefersReducedMotion && 'IntersectionObserver' in window) {
+        new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            filmInView = entry.isIntersecting;
+            if (filmInView) {
+              loadFilm();
+              filmVideo.play().catch(() => {});
+            } else if (filmLoaded) {
+              filmVideo.pause();
+            }
+          });
+        }, { threshold: 0.35 }).observe(film);
+      }
+      filmHit.addEventListener('click', () => {
+        loadFilm();
+        if (filmVideo.muted) {
+          // First click: start the story from the beginning, with sound
+          filmVideo.currentTime = 0;
+          setSound(true);
+          filmVideo.play().catch(() => {});
+        } else {
+          setSound(false);
+        }
+      });
+    }
+
+    // Mobile menu toggle
+    const hamburger = document.getElementById('nav-hamburger');
+    const mobileMenu = document.getElementById('mobile-menu');
+    function closeMobileMenu() {
+      mobileMenu.classList.remove('open');
+      nav.classList.remove('menu-open');
+      document.body.style.overflow = '';
+    }
+    hamburger?.addEventListener('click', () => {
+      const isOpen = mobileMenu.classList.toggle('open');
+      nav.classList.toggle('menu-open', isOpen);
+      document.body.style.overflow = isOpen ? 'hidden' : '';
+    });
+    document.getElementById('mobile-menu-close')?.addEventListener('click', closeMobileMenu);
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', closeMobileMenu);
+    });
+
+
+    // Nav scroll state
+    const nav = document.getElementById('main-nav');
+    const heroSection = document.getElementById('hero');
+    function updateNav() {
+      const heroBottom = heroSection.offsetHeight;
+      const pastHero = window.scrollY >= heroBottom - 88;
+      nav.classList.toggle('scrolled', pastHero);
+      nav.classList.toggle('over-hero', !pastHero);
+    }
+    window.addEventListener('scroll', updateNav, { passive: true });
+    updateNav();
+
+    // Hero video
+    // Hero split lines entry
+    setTimeout(() => {
+      document.querySelectorAll('.hero-line').forEach(el => el.classList.add('visible'));
+    }, 200);
+
+    const heroVideo = document.getElementById('hero-video');
+    if (heroVideo) {
+      if (prefersReducedMotion) {
+        heroVideo.pause();
+        heroVideo.removeAttribute('autoplay');
+      } else {
+        heroVideo.playbackRate = 0.95;
+        heroVideo.play().catch(() => {});
+      }
+    }
+
+
+    // streams entry animation
+    const streamItems = document.querySelectorAll('.streams-item');
+    const streamObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => {
+            entry.target.classList.add('visible');
+          }, i * 100);
+          streamObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    streamItems.forEach(el => streamObserver.observe(el));
+
+  </script>
+</body>
+</html>

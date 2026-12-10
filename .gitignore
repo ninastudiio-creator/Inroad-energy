@@ -28,3 +28,6 @@ logo 1.png
 favricon.png
 אייקונים תהליך/
 water.jpg
+
+# Raw video sources — the site uses the compressed film-*.mp4 in the root
+VIDEOS/
