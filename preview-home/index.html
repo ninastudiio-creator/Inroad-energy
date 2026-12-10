@@ -426,6 +426,8 @@
       .film-video { object-position: 50% 89.6%; }
     }
     .film.is-sound .film-video { filter: none; }
+    .film-video:fullscreen { filter: none; transform: none; object-fit: contain; }
+    .film-video:-webkit-full-screen { filter: none; transform: none; object-fit: contain; }
     .film.is-sound .film-tint { opacity: 0; }
     .film-hit {
       position: absolute;
@@ -532,10 +534,10 @@
     .film.is-sound .film-cta { opacity: 0; transform: scale(0.97); }
     @media (min-width: 861px) {
       .film-cta { gap: clamp(20px, 2.6vw, 44px); }
-      .film-cta-word { font-size: clamp(44px, 5vw, 92px); }
+      .film-cta-word { font-size: clamp(38px, 3.9vw, 72px); }
       .film-cta-pill {
-        width: clamp(112px, 9.5vw, 170px);
-        height: clamp(56px, 4.8vw, 84px);
+        width: clamp(88px, 7.4vw, 132px);
+        height: clamp(44px, 3.75vw, 66px);
       }
       .film:hover .film-cta-pill {
         background: var(--stone);
@@ -1036,8 +1038,9 @@
       section { padding: 60px var(--pad-x); }
       /* phones: the film alone, edge to edge — no navy band (locked; later tweaks are desktop only) */
       #conviction { padding: 0; }
-      /* phones: the film at screen width and its own 16:9 height; a second tap opens it fullscreen */
-      .film { border-radius: 0; }
+      /* phones: a 4:3 window on the film, trimmed only at the sides (~12% each) so the longest
+         subtitles still fit; a tap opens the whole film fullscreen with sound */
+      .film { border-radius: 0; aspect-ratio: 4 / 3; }
 
       /* The navy band spans the page width, keeping the standard side gap */
       #why-now { padding: 48px 0 56px; }
@@ -1540,6 +1543,7 @@
     const filmHit = document.getElementById('film-hit');
     if (film && filmVideo && filmHit) {
       const isPhone = window.matchMedia('(max-width: 860px)').matches;
+      if (isPhone) filmHit.setAttribute('aria-label', 'Play the film fullscreen with sound');
       let filmLoaded = false;
       let filmInView = false;
       function loadFilm() {
@@ -1550,10 +1554,12 @@
       function setSound(on) {
         filmVideo.muted = !on;
         film.classList.toggle('is-sound', on);
-        filmHit.setAttribute('aria-label', on ? (isPhone ? 'Watch the film fullscreen' : 'Mute the film') : 'Play the film with sound');
+        filmHit.setAttribute('aria-label', isPhone ? 'Play the film fullscreen with sound' : (on ? 'Mute the film' : 'Play the film with sound'));
       }
+      // Phones: back from fullscreen, the film returns to its muted navy loop
       function leftFullscreen() {
         filmVideo.controls = false;
+        setSound(false);
         filmVideo.play().catch(() => {});
       }
       filmVideo.addEventListener('webkitendfullscreen', leftFullscreen);
@@ -1564,18 +1570,19 @@
         filmVideo.controls = true;
         try {
           if (filmVideo.webkitEnterFullscreen && !filmVideo.requestFullscreen) {
-            filmVideo.webkitEnterFullscreen();   // iPhone: the native player
+            filmVideo.webkitEnterFullscreen();   // iPhone: the native player, rotates with the phone
           } else if (filmVideo.requestFullscreen) {
             filmVideo.requestFullscreen().then(() => {
               screen.orientation?.lock?.('landscape').catch(() => {});
-            }).catch(() => { filmVideo.controls = false; });
+            }).catch(() => {});
           }
-        } catch (e) {
-          filmVideo.controls = false;
-        }
-        // some browsers leave the request hanging: don't leave the player controls showing inline
+        } catch (e) {}
+        // if fullscreen didn't open (refused or left hanging), play on in the page with sound
         setTimeout(() => {
-          if (!document.fullscreenElement && !filmVideo.webkitDisplayingFullscreen) filmVideo.controls = false;
+          if (!document.fullscreenElement && !filmVideo.webkitDisplayingFullscreen) {
+            filmVideo.controls = false;
+            setSound(true);
+          }
         }, 1000);
       }
       // Reduced motion: no autoplay; the poster waits for a click
@@ -1595,13 +1602,19 @@
       }
       filmHit.addEventListener('click', () => {
         loadFilm();
+        if (isPhone) {
+          // Phones: one tap opens the film fullscreen, from the start, with sound
+          filmVideo.currentTime = 0;
+          filmVideo.muted = false;
+          filmVideo.play().catch(() => {});
+          openFullscreen();
+          return;
+        }
         if (filmVideo.muted) {
           // First click: start the story from the beginning, with sound
           filmVideo.currentTime = 0;
           setSound(true);
           filmVideo.play().catch(() => {});
-        } else if (isPhone) {
-          openFullscreen();
         } else {
           setSound(false);
         }
