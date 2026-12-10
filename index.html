@@ -134,20 +134,14 @@
       font-weight: 500;
       letter-spacing: 0.1em;
       text-transform: uppercase;
-      color: var(--navy);
+      color: rgba(27,42,74,0.55);
       text-decoration: none;
       position: relative;
       transition: color 0.3s ease;
     }
-    .nav-links a::after {
-      content: '';
-      position: absolute;
-      left: 0; bottom: -3px;
-      width: 0; height: 1.5px;
-      background: currentColor;
-      transition: width 0.28s ease;
-    }
-    .nav-links a:hover::after { width: 100%; }
+    /* chosen page in navy, the rest muted (no underline) */
+    .nav-links a:hover,
+    .nav-links a.is-current { color: var(--navy); }
     .btn-nav-cta {
       font-size: 13px;
       font-weight: 600;
@@ -173,7 +167,8 @@
     .btn-nav-cta:hover .btn-arrow { transform: rotate(45deg); }
 
     /* Nav over dark hero */
-    nav.over-hero .nav-links a { color: rgba(250,247,241,0.85); }
+    nav.over-hero .nav-links a { color: rgba(250,247,241,0.6); }
+    nav.over-hero .nav-links a:hover { color: var(--stone); }
     nav.over-hero .nav-logo img { filter: brightness(0) invert(1); }
     nav.over-hero .btn-nav-cta {
       background: var(--stone);
@@ -842,8 +837,8 @@
     }
 
     /* ─── MOBILE ──────────────────────────────────────── */
-    @media (max-width: 1100px) {
-      /* Nav collapses here: below ~1100px the 4 links + button wrap to two rows */
+    @media (max-width: 1200px) {
+      /* Nav collapses here: below ~1200px the 5 links + button crowd the logo */
       .nav-links { display: none; }
       .nav-hamburger { display: flex; }
 }
@@ -1047,6 +1042,7 @@
         <li><a href="/what-we-do/">What We Do</a></li>
         <li><a href="/who-we-work-with/">Who We Work With</a></li>
         <li><a href="/about/">Who We Are</a></li>
+        <li><a href="/resources/">Resources</a></li>
         <li><a href="/contact/" class="btn-nav-cta">Contact Us <img class="btn-arrow" src="/right-up.png" alt="" /></a></li>
       </ul>
       <button class="nav-hamburger" id="nav-hamburger" aria-label="Open menu">
@@ -1062,6 +1058,7 @@
       <li><a href="/what-we-do/" class="mobile-nav-link">What We Do</a></li>
       <li><a href="/who-we-work-with/" class="mobile-nav-link">Who We Work With</a></li>
       <li><a href="/about/" class="mobile-nav-link">Who We Are</a></li>
+      <li><a href="/resources/" class="mobile-nav-link">Resources</a></li>
     </ul>
     <div class="mobile-menu-cta">
       <a href="/contact/" class="mobile-nav-link">Contact Us <img class="btn-arrow" src="/right-up.png" alt="" style="filter:brightness(0) invert(1);width:16px;height:16px;" /></a>

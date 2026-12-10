@@ -58,14 +58,12 @@ nav.scrolled { border-bottom-color: var(--concrete); }
 .nav-links a {
   font-size: 13px; font-weight: 500; letter-spacing: 0.1em;
   text-transform: uppercase; text-decoration: none;
-  color: var(--navy); position: relative;
+  color: rgba(27,42,74,0.55); position: relative;
+  transition: color 0.3s ease;
 }
-.nav-links a::after {
-  content: ''; position: absolute; left: 0; bottom: -3px;
-  width: 0; height: 1.5px; background: currentColor;
-  transition: width 0.28s ease;
-}
-.nav-links a:hover::after { width: 100%; }
+/* chosen page in navy, the rest muted (no underline) */
+.nav-links a:hover,
+.nav-links a.is-current { color: var(--navy); }
 .btn-nav-cta {
   font-size: 13px; font-weight: 600; letter-spacing: 0.1em;
   text-transform: uppercase; color: #fff !important;
@@ -260,7 +258,7 @@ a:focus-visible, button:focus-visible {
 }
 
 /* ─── RESPONSIVE ──────────────────────────────────────── */
-@media (max-width: 1100px) {
+@media (max-width: 1200px) { /* 5 links + button crowd the logo below this */
   .nav-links { display: none; }
   .nav-hamburger { display: flex; }
 }
