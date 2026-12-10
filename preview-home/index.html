@@ -449,10 +449,11 @@
       cursor: pointer;
     }
     /* Sound cue: a small glass button in the corner, so the film itself stays clear.
-       Top right, away from the subtitles and the player bar. */
+       Top right, away from the subtitles and the player bar. The rounded end curves away
+       from the edge, so the right gap is a little smaller to look equal to the top gap. */
     .film-cue {
       position: absolute;
-      right: 28px;
+      right: 22px;
       top: 28px;
       display: inline-flex;
       align-items: center;
@@ -1067,7 +1068,7 @@
       .film-bar { gap: 8px; padding: 36px 10px 6px; }
       .film-time { font-size: 11px; letter-spacing: 0.04em; margin: 0 4px; }
       .film-track-knob { transform: scale(1); }
-      .film-cue { top: 14px; right: 14px; height: 36px; padding: 0 14px 0 12px; gap: 8px; font-size: 10px; letter-spacing: 0.14em; }
+      .film-cue { top: 14px; right: 10px; height: 36px; padding: 0 14px 0 12px; gap: 8px; font-size: 10px; letter-spacing: 0.14em; }
 
       /* What we do — the 157px desktop top padding has ID specificity, so the
          generic `section` rule never reached it on phones. */
