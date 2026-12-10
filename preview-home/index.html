@@ -1037,7 +1037,8 @@
       /* Sections padding */
       section { padding: 60px var(--pad-x); }
       /* phones: the film alone, edge to edge — no navy band (locked; later tweaks are desktop only) */
-      #conviction { padding: 0; }
+      /* 15px more air above the film so the gap matches the 104px below it */
+      #conviction { padding: 0; margin-top: 15px; }
       /* phones: a 4:3 window on the film, trimmed only at the sides (~12% each) so the longest
          subtitles still fit; a tap opens the whole film fullscreen with sound */
       .film { border-radius: 0; aspect-ratio: 4 / 3; }
