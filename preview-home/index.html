@@ -405,15 +405,14 @@
       object-fit: cover;
       /* some clips in the source carry a 4–6px dark band at the top and bottom; scaling 1.2% clips it */
       transform: scale(1.012);
-      filter: grayscale(1) contrast(1.05);
       transition: filter 1.2s var(--film-ease);
     }
-    /* navy wash over the muted film */
+    /* a light navy wash over the muted film (its own colours show through); it lifts on play */
     .film-tint {
       position: absolute;
       inset: 0;
       background: var(--navy);
-      opacity: 0.5;
+      opacity: 0.22;
       pointer-events: none;
       transition: opacity 1.2s var(--film-ease);
     }
@@ -422,7 +421,6 @@
        2% comes off the bottom and ~17.2% off the top (2 / 19.2 → position 89.6%) */
     @media (min-width: 861px) {
       .film { aspect-ratio: 2.2 / 1; }
-      .film-tint { opacity: 0.56; }
       .film-video { object-position: 50% 89.6%; }
     }
     @media (min-width: 861px) {
@@ -459,6 +457,8 @@
       justify-content: center;
       gap: 12px;
       color: var(--stone);
+      /* a soft shadow keeps the words legible over bright, full-colour frames */
+      text-shadow: 0 2px 24px rgba(15,26,46,0.45);
       pointer-events: none;
       transition: opacity 0.5s ease, transform 0.6s var(--film-ease);
     }
