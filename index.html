@@ -380,45 +380,187 @@
 
 
     /* ─── CONVICTION ─────────────────────────────────── */
+    /* The brand film runs edge to edge as a wide, low band; it is tinted navy while muted
+       and turning the sound on brings back its own colours */
     #conviction {
-      padding: 122px var(--pad-x) 178px;
+      padding: 0;
       background: var(--navy);
-      text-align: center;
       position: relative;
       overflow: hidden;
     }
-    #conviction::before {
-      content: '';
+    .film {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background: var(--navy);
+      --film-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+    }
+    .film-video {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      /* some clips in the source carry a 4–6px dark band at the top and bottom; scaling 1.2% clips it */
+      transform: scale(1.012);
+      transition: filter 1.2s var(--film-ease);
+    }
+    /* a light navy wash over the muted film (its own colours show through); it lifts on play */
+    .film-tint {
       position: absolute;
       inset: 0;
-      background: url('/section-bg-blue.jpg') center 70%/cover no-repeat;
-      opacity: 0.09;
+      background: var(--navy);
+      opacity: 0.22;
       pointer-events: none;
+      transition: opacity 1.2s var(--film-ease);
     }
-    #conviction .section-tag {
-      color: rgba(250,247,241,0.6);
-      justify-content: center;
+    /* desktop: full width at a fixed 2.2:1 ratio, lower than the film's 16:9, so it keeps the
+       same proportion on every screen width. Of the ~19.2% of the film's height trimmed,
+       2% comes off the bottom and ~17.2% off the top (2 / 19.2 → position 89.6%) */
+    @media (min-width: 861px) {
+      .film { aspect-ratio: 2.2 / 1; }
+      .film-video { object-position: 50% 89.6%; }
     }
-    .conviction-text {
-      font-size: clamp(28px, 2.4vw, 34px);
-      font-weight: 400;
-      line-height: 1.5;
-      max-width: 760px;
-      margin: 0 auto;
-      /* 0.55 keeps the unlit state readable (5.1:1 on navy) before it lights up */
-      color: rgba(250,247,241,0.55);
+    @media (min-width: 861px) {
+      .film-video { opacity: 0; transition: opacity 0.8s ease, filter 1.2s var(--film-ease); }
+      .film.is-ready .film-video { opacity: 1; }
     }
-    .conviction-word {
-      display: inline;
-      transition: color 0.25s ease;
+    /* once someone presses play the film is in full colour, with or without sound */
+    .film.is-active .film-video { filter: none; }
+    .film.is-active .film-tint { opacity: 0; }
+    .film.is-active .film-hit { cursor: default; }
+    .film-video:fullscreen { filter: none; transform: none; object-fit: contain; }
+    .film-video:-webkit-full-screen { filter: none; transform: none; object-fit: contain; }
+    /* fullscreen holds the whole film box so the player bar comes along */
+    .film:fullscreen { aspect-ratio: auto; width: 100%; height: 100%; background: #000; }
+    .film:-webkit-full-screen { aspect-ratio: auto; width: 100%; height: 100%; background: #000; }
+    .film:fullscreen .film-video { object-fit: contain; object-position: 50% 50%; transform: none; }
+    .film:-webkit-full-screen .film-video { object-fit: contain; object-position: 50% 50%; transform: none; }
+    .film-hit {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      background: transparent;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
     }
-    .conviction-word.lit {
+    /* Sound cue: a small glass button in the corner, so the film itself stays clear.
+       Top right, away from the subtitles and the player bar. The rounded end curves away
+       from the edge, so the right gap is a little smaller to look equal to the top gap. */
+    .film-cue {
+      position: absolute;
+      right: 22px;
+      top: 28px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      height: 44px;
+      padding: 0 20px 0 16px;
+      border-radius: 100px;
+      background: rgba(15,26,46,0.28);
+      border: 1px solid rgba(250,247,241,0.55);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       color: var(--stone);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      pointer-events: none;
+      transition: background 0.3s ease, border-color 0.3s ease, color 0.3s ease, opacity 0.4s ease, transform 0.4s var(--film-ease);
     }
-    .conviction-word--yellow.lit {
-      color: var(--pipeline);
+    .film-cue svg { display: block; flex: none; }
+    .film:hover .film-cue { background: var(--stone); border-color: var(--stone); color: var(--navy); }
+    .film.is-active .film-cue { opacity: 0; }
+
+    /* Player bar: shown once the film is playing in colour; fades away while it plays untouched */
+    .film-bar {
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      padding: 48px 28px 20px;
+      background: linear-gradient(to top, rgba(15,26,46,0.72), rgba(15,26,46,0));
+      color: var(--stone);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s ease;
     }
-    .conviction-word--strong { font-weight: 600; }
+    .film.is-active.is-awake .film-bar { opacity: 1; pointer-events: auto; }
+    /* desktop: the bar also comes up on hover while the film is still quiet,
+       so it can be paused or scrubbed without turning the sound on */
+    @media (min-width: 861px) {
+      .film.is-awake .film-bar { opacity: 1; pointer-events: auto; }
+    }
+    .film.is-active:not(.is-awake) { cursor: none; }
+    .film-btn {
+      flex: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      background: transparent;
+      color: inherit;
+      cursor: pointer;
+      transition: background 0.25s ease;
+    }
+    .film-btn:hover { background: rgba(250,247,241,0.14); }
+    .film-btn:focus-visible, .film-track:focus-visible { outline: 1px solid var(--stone); outline-offset: 2px; }
+    .film-btn svg { display: block; }
+    .film-btn .icon-b { display: none; }
+    .film-btn.is-on .icon-a { display: none; }
+    .film-btn.is-on .icon-b { display: block; }
+    .film-time {
+      flex: none;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .film-time-total { opacity: 0.6; }
+    .film-track {
+      position: relative;
+      flex: 1;
+      height: 22px;
+      cursor: pointer;
+      touch-action: none;
+    }
+    .film-track::before, .film-track-fill {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 50%;
+      height: 2px;
+      margin-top: -1px;
+      border-radius: 2px;
+      transition: height 0.2s ease, margin 0.2s ease;
+    }
+    .film-track::before { right: 0; background: rgba(250,247,241,0.3); }
+    .film-track-fill { width: 0; background: var(--stone); }
+    .film-track-knob {
+      position: absolute;
+      top: 50%;
+      left: 0;
+      width: 12px;
+      height: 12px;
+      margin: -6px 0 0 -6px;
+      border-radius: 50%;
+      background: var(--stone);
+      transform: scale(0);
+      transition: transform 0.2s ease;
+    }
+    .film-track:hover::before, .film-track:hover .film-track-fill,
+    .film-track.is-drag::before, .film-track.is-drag .film-track-fill { height: 4px; margin-top: -2px; }
+    .film-track:hover .film-track-knob, .film-track.is-drag .film-track-knob { transform: scale(1); }
 
     /* ─── WHAT WE DO ──────────────────────────────────── */
     #what-we-do {
@@ -907,7 +1049,12 @@
 
       /* Sections padding */
       section { padding: 60px var(--pad-x); }
-      #conviction { padding: 80px var(--pad-x); }
+      /* phones: the film alone, edge to edge — no navy band (locked; later tweaks are desktop only) */
+      /* 15px more air above the film so the gap matches the 104px below it */
+      #conviction { padding: 0; margin-top: 15px; }
+      /* phones: a 4:3 window on the film, trimmed only at the sides (~12% each) so the longest
+         subtitles still fit; a tap plays it in place, with sound and the player bar */
+      .film { border-radius: 0; aspect-ratio: 4 / 3; }
 
       /* The navy band spans the page width, keeping the standard side gap */
       #why-now { padding: 48px 0 56px; }
@@ -915,10 +1062,11 @@
       /* let the heading wrap naturally instead of breaking mid-phrase */
       .why-now-br { display: none; }
 
-      /* Conviction text */
-      .conviction-text { font-size: clamp(22px, 6vw, 30px); }
-      /* the two sentences run together on narrow screens */
-      .conviction-br { display: none; }
+      /* Phones: a slimmer player bar */
+      .film-bar { gap: 8px; padding: 36px 10px 6px; }
+      .film-time { font-size: 11px; letter-spacing: 0.04em; margin: 0 4px; }
+      .film-track-knob { transform: scale(1); }
+      .film-cue { top: 14px; right: 10px; height: 36px; padding: 0 14px 0 12px; gap: 8px; font-size: 10px; letter-spacing: 0.14em; }
 
       /* What we do — the 157px desktop top padding has ID specificity, so the
          generic `section` rule never reached it on phones. */
@@ -990,7 +1138,6 @@
     /* ─── OPTICAL TAG SPACING — uniform 26px cap-to-baseline gap ─── */
     .section-tag, .panel-eyebrow { margin-bottom: 0; }
     .opp-heading      { margin-top: 0; }
-    #conviction .conviction-text { margin-top: calc(51.1px - 0.444em); }
     #what-we-do .what-header h2  { margin-top: 0; }
     .why-now-heading  { margin-top: calc(36.8px - 0.244em); }
 
@@ -1025,8 +1172,6 @@
       }
       .hero-line { opacity: 1; transform: none; }
       .streams-item { opacity: 1; transform: none; }
-      /* Conviction copy is shown fully lit rather than revealed on scroll */
-      .conviction-text { color: var(--stone); }
       /* the cue stays visible, it just stops nudging */
       .hero-scroll svg { animation: none; opacity: 0.7; }
     }
@@ -1114,8 +1259,37 @@
 
   <!-- ── CONVICTION ──────────────────────────────────── -->
   <section id="conviction">
-    <span class="section-tag">Our Thesis</span>
-    <p class="conviction-text">The cheapest clean energy isn't generated. <br class="conviction-br">It's recovered.</p>
+    <div class="film" id="film">
+      <video id="film-video" class="film-video" muted playsinline loop preload="none"
+             data-poster-phone="/film-poster.jpg?v=3"
+             data-src-web="/film-web.mp4" data-src-mobile="/film-mobile.mp4"
+             aria-label="Inroad Energy: how we recover wasted energy at gas pressure reduction stations"></video>
+      <span class="film-tint" aria-hidden="true"></span>
+      <span class="film-cue" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>
+        Watch with sound
+      </span>
+      <button type="button" class="film-hit" id="film-hit" aria-label="Play the film with sound"></button>
+      <div class="film-bar" id="film-bar">
+        <button type="button" class="film-btn is-on" id="film-play" aria-label="Pause">
+          <svg class="icon-a" viewBox="0 0 24 24" width="18" height="18"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.2-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" fill="currentColor"/></svg>
+          <svg class="icon-b" viewBox="0 0 24 24" width="18" height="18"><rect x="6.5" y="5" width="3.6" height="14" rx="1" fill="currentColor"/><rect x="13.9" y="5" width="3.6" height="14" rx="1" fill="currentColor"/></svg>
+        </button>
+        <span class="film-time"><span id="film-cur">0:00</span> <span class="film-time-total">/ <span id="film-dur">1:06</span></span></span>
+        <div class="film-track" id="film-track" role="slider" tabindex="0" aria-label="Film position" aria-valuemin="0" aria-valuemax="66" aria-valuenow="0" aria-valuetext="0:00">
+          <span class="film-track-fill" id="film-fill"></span>
+          <span class="film-track-knob" id="film-knob"></span>
+        </div>
+        <button type="button" class="film-btn is-on" id="film-mute" aria-label="Mute">
+          <svg class="icon-a" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="m22 9-6 6M16 9l6 6"/></svg>
+          <svg class="icon-b" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>
+        </button>
+        <button type="button" class="film-btn" id="film-full" aria-label="Fullscreen">
+          <svg class="icon-a" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+          <svg class="icon-b" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>
+        </button>
+      </div>
+    </div>
   </section>
 
   <!-- ── WHAT WE DO ───────────────────────────────────── -->
@@ -1390,36 +1564,184 @@
       updateYellowBar();
     }
 
-    // Conviction word-by-word highlight
-    const convictionSection = document.getElementById('conviction');
-    const convictionText = convictionSection?.querySelector('.conviction-text');
-    if (convictionSection && convictionText) {
-      // Split into character spans
-      const part1 = "The cheapest clean energy isn't generated.";
-      const part2 = "It's recovered.";
-      function charsToSpans(str, extraClass) {
-        return str.split('').map(ch =>
-          ch === ' '
-            ? ' '
-            : `<span class="conviction-word${extraClass}">${ch}</span>`
-        ).join('');
+    // Brand film: plays muted under a light navy wash only while in view. A click turns the sound on
+    // from the same moment, lifts the wash and brings up the player bar (pause, scrub, sound, fullscreen).
+    // At the end it returns to the muted loop.
+    const film = document.getElementById('film');
+    const filmVideo = document.getElementById('film-video');
+    const filmHit = document.getElementById('film-hit');
+    if (film && filmVideo && filmHit) {
+      const isPhone = window.matchMedia('(max-width: 860px)').matches;
+      const $ = id => document.getElementById(id);
+      const playBtn = $('film-play'), muteBtn = $('film-mute'), fullBtn = $('film-full');
+      const track = $('film-track'), fill = $('film-fill'), knob = $('film-knob');
+      const curEl = $('film-cur'), durEl = $('film-dur');
+      // Desktop has no poster: plain navy until the film plays, then it fades in.
+      // Phones keep a still frame.
+      if (isPhone) filmVideo.poster = filmVideo.dataset.posterPhone;
+      filmVideo.addEventListener('playing', () => film.classList.add('is-ready'), { once: true });
+      let filmLoaded = false;
+      let active = false;
+      function loadFilm() {
+        if (filmLoaded) return;
+        filmLoaded = true;
+        filmVideo.src = window.matchMedia('(max-width: 768px)').matches ? filmVideo.dataset.srcMobile : filmVideo.dataset.srcWeb;
       }
-      convictionText.innerHTML =
-        charsToSpans(part1, '') + ' <br class="conviction-br">' + charsToSpans(part2, ' conviction-word--strong conviction-word--yellow');
-      const wordSpans = convictionText.querySelectorAll('.conviction-word');
-      if (prefersReducedMotion) wordSpans.forEach(s => s.classList.add('lit'));
+      const fmt = t => { t = Math.max(0, Math.floor(t || 0)); return Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0'); };
 
-      function updateConviction() {
-        if (prefersReducedMotion) return;
-        const rect = convictionSection.getBoundingClientRect();
-        const progress = Math.max(0, Math.min(1,
-          (window.innerHeight * 0.55 - rect.top) / (window.innerHeight * 0.30)
-        ));
-        const litCount = Math.round(progress * wordSpans.length);
-        wordSpans.forEach((span, i) => span.classList.toggle('lit', i < litCount));
+      // the bar shows on mouse move or tap, and fades after 2.5s of untouched playback
+      let sleepTimer;
+      function wake() {
+        film.classList.add('is-awake');
+        clearTimeout(sleepTimer);
+        sleepTimer = setTimeout(() => {
+          if (!filmVideo.paused && !track.classList.contains('is-drag')) film.classList.remove('is-awake');
+        }, 2500);
       }
-      window.addEventListener('scroll', updateConviction, { passive: true });
-      updateConviction();
+
+      function syncButtons() {
+        const playing = !filmVideo.paused;
+        playBtn.classList.toggle('is-on', playing);
+        playBtn.setAttribute('aria-label', playing ? 'Pause' : 'Play');
+        muteBtn.classList.toggle('is-on', !filmVideo.muted);
+        muteBtn.setAttribute('aria-label', filmVideo.muted ? 'Sound on' : 'Mute');
+        const full = !!(document.fullscreenElement || document.webkitFullscreenElement);
+        fullBtn.classList.toggle('is-on', full);
+        fullBtn.setAttribute('aria-label', full ? 'Exit fullscreen' : 'Fullscreen');
+        // paused: the bar stays up (only once there is something to show it for)
+        if (!playing) { if (active || film.matches(':hover')) film.classList.add('is-awake'); }
+        else if (active || film.matches(':hover')) wake();
+        else film.classList.remove('is-awake');
+      }
+      function drawProgress() {
+        const d = filmVideo.duration || 66, t = filmVideo.currentTime || 0;
+        const pct = Math.min(100, t / d * 100) + '%';
+        fill.style.width = pct;
+        knob.style.left = pct;
+        curEl.textContent = fmt(t);
+        track.setAttribute('aria-valuenow', Math.round(t));
+        track.setAttribute('aria-valuetext', fmt(t));
+      }
+      (function tick() {
+        if (filmLoaded) drawProgress();
+        requestAnimationFrame(tick);
+      })();
+      filmVideo.addEventListener('loadedmetadata', () => {
+        durEl.textContent = fmt(filmVideo.duration);
+        track.setAttribute('aria-valuemax', Math.round(filmVideo.duration));
+      });
+      ['play', 'pause', 'volumechange'].forEach(ev => filmVideo.addEventListener(ev, syncButtons));
+
+      function start() {
+        loadFilm();
+        active = true;
+        film.classList.add('is-active');
+        filmVideo.loop = false;
+        filmVideo.muted = false;
+        filmVideo.play().catch(() => {});
+        filmHit.setAttribute('aria-label', 'Pause or play the film');
+        wake();
+      }
+      // the end: back to the quiet loop with the call to play
+      function reset() {
+        active = false;
+        film.classList.remove('is-active', 'is-awake');
+        filmVideo.loop = true;
+        filmVideo.muted = true;
+        filmVideo.currentTime = 0;
+        filmHit.setAttribute('aria-label', 'Play the film with sound');
+        if (filmInView && !prefersReducedMotion) filmVideo.play().catch(() => {});
+      }
+      filmVideo.addEventListener('ended', () => {
+        if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+        reset();
+      });
+      function togglePlay() {
+        if (filmVideo.paused) filmVideo.play().catch(() => {}); else filmVideo.pause();
+      }
+
+      filmHit.addEventListener('click', () => {
+        if (!active) return start();
+        // phones: a first tap only brings the bar back; desktop: a click pauses or plays
+        if (isPhone && !film.classList.contains('is-awake')) return wake();
+        togglePlay();
+        wake();
+      });
+      // desktop: hovering brings up the bar, before or after the sound is on
+      film.addEventListener('mousemove', () => { if (active || !isPhone) wake(); });
+      film.addEventListener('mouseleave', () => {
+        if (!filmVideo.paused && !track.classList.contains('is-drag')) film.classList.remove('is-awake');
+      });
+      playBtn.addEventListener('click', () => { togglePlay(); wake(); });
+      // the speaker in the bar: before play it is the same as "watch with sound"
+      muteBtn.addEventListener('click', () => {
+        if (!active) return start();
+        filmVideo.muted = !filmVideo.muted;
+        wake();
+      });
+
+      // scrubbing: click or drag along the line; arrow keys jump 5 seconds
+      function seekTo(clientX) {
+        const r = track.getBoundingClientRect();
+        const ratio = Math.min(1, Math.max(0, (clientX - r.left) / r.width));
+        filmVideo.currentTime = ratio * (filmVideo.duration || 66);
+        drawProgress();
+      }
+      track.addEventListener('pointerdown', e => {
+        track.setPointerCapture(e.pointerId);
+        track.classList.add('is-drag');
+        seekTo(e.clientX);
+        wake();
+      });
+      track.addEventListener('pointermove', e => { if (track.classList.contains('is-drag')) seekTo(e.clientX); });
+      const endDrag = () => { track.classList.remove('is-drag'); wake(); };
+      track.addEventListener('pointerup', endDrag);
+      track.addEventListener('pointercancel', endDrag);
+      track.addEventListener('keydown', e => {
+        const step = { ArrowRight: 5, ArrowUp: 5, ArrowLeft: -5, ArrowDown: -5 }[e.key];
+        if (!step) return;
+        e.preventDefault();
+        filmVideo.currentTime = Math.min(filmVideo.duration || 66, Math.max(0, filmVideo.currentTime + step));
+        wake();
+      });
+
+      // fullscreen takes the whole film box (with the bar); iPhone only allows its own video player
+      fullBtn.addEventListener('click', () => {
+        const isFull = document.fullscreenElement || document.webkitFullscreenElement;
+        if (isFull) {
+          (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+        } else if (film.requestFullscreen) {
+          film.requestFullscreen().then(() => {
+            if (isPhone) screen.orientation?.lock?.('landscape').catch(() => {});
+          }).catch(() => {});
+        } else if (film.webkitRequestFullscreen) {
+          film.webkitRequestFullscreen();
+        } else if (filmVideo.webkitEnterFullscreen) {
+          filmVideo.webkitEnterFullscreen();
+        }
+        wake();
+      });
+      document.addEventListener('fullscreenchange', syncButtons);
+      document.addEventListener('webkitfullscreenchange', syncButtons);
+
+      // in view: the muted loop runs; out of view it stops. A film someone started
+      // pauses when scrolled away and waits for them to press play again.
+      let filmInView = false;
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            filmInView = entry.isIntersecting;
+            if (document.fullscreenElement || filmVideo.webkitDisplayingFullscreen) return;
+            if (filmInView) {
+              if (active || prefersReducedMotion) return;
+              loadFilm();
+              filmVideo.play().catch(() => {});
+            } else if (filmLoaded) {
+              filmVideo.pause();
+            }
+          });
+        }, { threshold: 0.35 }).observe(film);
+      }
     }
 
     // Mobile menu toggle
