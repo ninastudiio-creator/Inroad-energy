@@ -471,7 +471,7 @@
       text-transform: uppercase;
       white-space: nowrap;
       pointer-events: none;
-      transition: background 0.3s ease, border-color 0.3s ease, color 0.3s ease, opacity 0.4s ease;
+      transition: background 0.3s ease, border-color 0.3s ease, color 0.3s ease, opacity 0.4s ease, transform 0.4s var(--film-ease);
     }
     .film-cue svg { display: block; flex: none; }
     .film:hover .film-cue { background: var(--stone); border-color: var(--stone); color: var(--navy); }
@@ -492,6 +492,12 @@
       transition: opacity 0.4s ease;
     }
     .film.is-active.is-awake .film-bar { opacity: 1; pointer-events: auto; }
+    /* desktop: the bar also comes up on hover while the film is still quiet,
+       so it can be paused or scrubbed without turning the sound on */
+    @media (min-width: 861px) {
+      .film.is-awake .film-bar { opacity: 1; pointer-events: auto; }
+      .film.is-awake .film-cue { transform: translateY(-52px); }
+    }
     .film.is-active:not(.is-awake) { cursor: none; }
     .film-btn {
       flex: none;
@@ -1604,7 +1610,10 @@
         const full = !!(document.fullscreenElement || document.webkitFullscreenElement);
         fullBtn.classList.toggle('is-on', full);
         fullBtn.setAttribute('aria-label', full ? 'Exit fullscreen' : 'Fullscreen');
-        if (!playing) film.classList.add('is-awake'); else if (active) wake();
+        // paused: the bar stays up (only once there is something to show it for)
+        if (!playing) { if (active || film.matches(':hover')) film.classList.add('is-awake'); }
+        else if (active || film.matches(':hover')) wake();
+        else film.classList.remove('is-awake');
       }
       function drawProgress() {
         const d = filmVideo.duration || 66, t = filmVideo.currentTime || 0;
@@ -1616,7 +1625,7 @@
         track.setAttribute('aria-valuetext', fmt(t));
       }
       (function tick() {
-        if (active) drawProgress();
+        if (filmLoaded) drawProgress();
         requestAnimationFrame(tick);
       })();
       filmVideo.addEventListener('loadedmetadata', () => {
@@ -1660,9 +1669,18 @@
         togglePlay();
         wake();
       });
-      film.addEventListener('mousemove', () => { if (active) wake(); });
+      // desktop: hovering brings up the bar, before or after the sound is on
+      film.addEventListener('mousemove', () => { if (active || !isPhone) wake(); });
+      film.addEventListener('mouseleave', () => {
+        if (!filmVideo.paused && !track.classList.contains('is-drag')) film.classList.remove('is-awake');
+      });
       playBtn.addEventListener('click', () => { togglePlay(); wake(); });
-      muteBtn.addEventListener('click', () => { filmVideo.muted = !filmVideo.muted; wake(); });
+      // the speaker in the bar: before play it is the same as "watch with sound"
+      muteBtn.addEventListener('click', () => {
+        if (!active) return start();
+        filmVideo.muted = !filmVideo.muted;
+        wake();
+      });
 
       // scrubbing: click or drag along the line; arrow keys jump 5 seconds
       function seekTo(clientX) {
