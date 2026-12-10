@@ -425,6 +425,10 @@
       .film-tint { opacity: 0.56; }
       .film-video { object-position: 50% 89.6%; }
     }
+    @media (min-width: 861px) {
+      .film-video { opacity: 0; transition: opacity 0.8s ease, filter 1.2s var(--film-ease); }
+      .film.is-ready .film-video { opacity: 1; }
+    }
     .film.is-sound .film-video { filter: none; }
     .film-video:fullscreen { filter: none; transform: none; object-fit: contain; }
     .film-video:-webkit-full-screen { filter: none; transform: none; object-fit: contain; }
@@ -1245,7 +1249,7 @@
   <section id="conviction">
     <div class="film" id="film">
       <video id="film-video" class="film-video" muted playsinline loop preload="none"
-             poster="/film-poster.jpg?v=3"
+             data-poster-phone="/film-poster.jpg?v=3"
              data-src-web="/film-web.mp4" data-src-mobile="/film-mobile.mp4"
              aria-label="Inroad Energy: how we recover wasted energy at gas pressure reduction stations"></video>
       <span class="film-tint" aria-hidden="true"></span>
@@ -1545,6 +1549,10 @@
     if (film && filmVideo && filmHit) {
       const isPhone = window.matchMedia('(max-width: 860px)').matches;
       if (isPhone) filmHit.setAttribute('aria-label', 'Play the film fullscreen with sound');
+      // Desktop has no poster: plain navy until the film plays, then it fades in.
+      // Phones keep a still frame.
+      if (isPhone) filmVideo.poster = filmVideo.dataset.posterPhone;
+      filmVideo.addEventListener('playing', () => film.classList.add('is-ready'), { once: true });
       let filmLoaded = false;
       let filmInView = false;
       function loadFilm() {
