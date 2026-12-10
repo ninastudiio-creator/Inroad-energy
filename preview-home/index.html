@@ -427,6 +427,18 @@
     }
     .film.is-sound .film-video { filter: none; }
     .film.is-sound .film-tint { opacity: 0; }
+    /* phones: the whole 16:9 film, shown only in fullscreen */
+    .film-full {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #000;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .film-full:fullscreen { opacity: 1; pointer-events: auto; }
     .film-hit {
       position: absolute;
       inset: 0;
@@ -474,59 +486,73 @@
     }
     .film.is-sound .film-icon-on { display: block; }
 
-    /* desktop call to watch: big words either side of a glass play button */
-    .film-cta { display: none; }
+    /* Call to watch: big words around a glass play button.
+       Phones stack it (PLAY / button / VIDEO); desktop lays it in a row. */
+    .film-cta {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 22px;
+      color: var(--stone);
+      pointer-events: none;
+      transition: opacity 0.5s ease, transform 0.6s var(--film-ease);
+    }
+    .film-cta-word {
+      position: relative;
+      font-size: clamp(64px, 19vw, 96px);
+      font-weight: 500;
+      line-height: 1;
+      letter-spacing: -0.035em;
+      text-transform: uppercase;
+    }
+    /* the L–A pair in PLAY closes up more than VIDEO's letters, so it gets a little air */
+    .film-cta-word--play { letter-spacing: 0; }
+    .film-cta-meta {
+      position: absolute;
+      left: 0.2em;
+      bottom: 100%;
+      margin-bottom: 10px;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      white-space: nowrap;
+    }
+    .film-cta-meta--end {
+      left: auto;
+      right: 0.1em;
+      bottom: auto;
+      top: 100%;
+      margin: 12px 0 0;
+    }
+    .film-cta-pill {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 120px;
+      height: 60px;
+      border-radius: 100px;
+      background: rgba(250,247,241,0.1);
+      border: 1px solid rgba(250,247,241,0.45);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      transition: background 0.35s ease, border-color 0.35s ease, color 0.35s ease, transform 0.5s var(--film-ease);
+    }
+    /* the small sound pill only returns as the corner icon once the sound is on */
+    .film-sound { opacity: 0; }
+    .film.is-sound .film-sound { opacity: 1; }
+    .film.is-sound .film-cta { opacity: 0; transform: scale(0.97); }
     @media (min-width: 861px) {
       .film-cta {
-        position: absolute;
-        inset: 0;
-        display: flex;
-        align-items: center;
-        justify-content: center;
+        flex-direction: row;
         gap: clamp(20px, 2.6vw, 44px);
-        color: var(--stone);
-        pointer-events: none;
-        transition: opacity 0.5s ease, transform 0.6s var(--film-ease);
       }
-      .film-cta-word {
-        position: relative;
-        font-size: clamp(44px, 5vw, 92px);
-        font-weight: 500;
-        line-height: 1;
-        letter-spacing: -0.035em;
-        text-transform: uppercase;
-      }
-      /* the L–A pair in PLAY closes up more than VIDEO's letters, so it gets a little air */
-      .film-cta-word--play { letter-spacing: 0; }
-      .film-cta-meta {
-        position: absolute;
-        left: 0.2em;
-        bottom: 100%;
-        margin-bottom: 10px;
-        font-size: 12px;
-        font-weight: 500;
-        letter-spacing: 0.14em;
-        white-space: nowrap;
-      }
-      .film-cta-meta--end {
-        left: auto;
-        right: 0.1em;
-        bottom: auto;
-        top: 100%;
-        margin: 12px 0 0;
-      }
+      .film-cta-word { font-size: clamp(44px, 5vw, 92px); }
       .film-cta-pill {
-        display: flex;
-        align-items: center;
-        justify-content: center;
         width: clamp(112px, 9.5vw, 170px);
         height: clamp(56px, 4.8vw, 84px);
-        border-radius: 100px;
-        background: rgba(250,247,241,0.1);
-        border: 1px solid rgba(250,247,241,0.45);
-        backdrop-filter: blur(14px);
-        -webkit-backdrop-filter: blur(14px);
-        transition: background 0.35s ease, border-color 0.35s ease, color 0.35s ease, transform 0.5s var(--film-ease);
       }
       .film:hover .film-cta-pill {
         background: var(--stone);
@@ -534,10 +560,6 @@
         color: var(--navy);
         transform: scale(1.04);
       }
-      /* the small sound pill is the phone cue; on desktop it only returns as the corner icon */
-      .film-sound { opacity: 0; }
-      .film.is-sound .film-sound { opacity: 1; }
-      .film.is-sound .film-cta { opacity: 0; transform: scale(0.97); }
     }
     .film.is-sound .film-icon-off { display: none; }
     .film.is-sound .film-sound-label { display: none; }
@@ -1031,7 +1053,9 @@
       section { padding: 60px var(--pad-x); }
       /* phones: the film alone, edge to edge — no navy band (locked; later tweaks are desktop only) */
       #conviction { padding: 0; }
-      .film { border-radius: 0; }
+      /* phones: the film fills the screen height from a portrait crop taken above the burned-in
+         subtitles; a second tap opens the whole 16:9 film (with subtitles) fullscreen */
+      .film { border-radius: 0; aspect-ratio: auto; height: 100vh; height: 100svh; min-height: 560px; }
 
       /* The navy band spans the page width, keeping the standard side gap */
       #why-now { padding: 48px 0 56px; }
@@ -1040,9 +1064,7 @@
       .why-now-br { display: none; }
 
       /* Film runs edge to edge on phones */
-      .film-sound { height: 36px; padding: 0 16px 0 13px; font-size: 10px; gap: 8px; }
-      /* subtitles span most of the width on phones, so the icon goes up top */
-      .film.is-sound .film-sound { top: 12px; bottom: auto; right: 12px; height: 34px; padding: 0 10px; }
+      .film.is-sound .film-sound { right: 16px; bottom: 16px; height: 34px; padding: 0 10px; }
 
       /* What we do — the 157px desktop top padding has ID specificity, so the
          generic `section` rule never reached it on phones. */
@@ -1238,7 +1260,8 @@
     <div class="film" id="film">
       <video id="film-video" class="film-video" muted playsinline loop preload="none"
              poster="/film-poster.jpg?v=3"
-             data-src-web="/film-web.mp4" data-src-mobile="/film-mobile.mp4"
+             data-src-web="/film-web.mp4" data-src-mobile="/film-portrait.mp4"
+             data-poster-mobile="/film-poster-portrait.jpg" data-src-full="/film-mobile.mp4"
              aria-label="Inroad Energy: how we recover wasted energy at gas pressure reduction stations"></video>
       <span class="film-tint" aria-hidden="true"></span>
       <div class="film-cta" aria-hidden="true">
@@ -1529,29 +1552,83 @@
       updateYellowBar();
     }
 
-    // Brand film: loads and plays muted only while in view; a click restarts it with sound
+    // Brand film: loads and plays muted only while in view; a click restarts it with sound.
+    // Phones play a portrait crop; a second tap there opens the whole 16:9 film fullscreen.
     const film = document.getElementById('film');
     const filmVideo = document.getElementById('film-video');
     const filmHit = document.getElementById('film-hit');
     if (film && filmVideo && filmHit) {
+      const phoneMq = window.matchMedia('(max-width: 860px)');
+      const isPhone = phoneMq.matches;
       let filmLoaded = false;
       let filmInView = false;
+      let fullPlayer = null;
+      if (isPhone && filmVideo.dataset.posterMobile) filmVideo.poster = filmVideo.dataset.posterMobile;
       function loadFilm() {
         if (filmLoaded) return;
         filmLoaded = true;
-        const mobile = window.matchMedia('(max-width: 768px)').matches;
-        filmVideo.src = mobile ? filmVideo.dataset.srcMobile : filmVideo.dataset.srcWeb;
+        filmVideo.src = isPhone ? filmVideo.dataset.srcMobile : filmVideo.dataset.srcWeb;
       }
       function setSound(on) {
         filmVideo.muted = !on;
         film.classList.toggle('is-sound', on);
-        filmHit.setAttribute('aria-label', on ? 'Mute the film' : 'Play the film with sound');
+        filmHit.setAttribute('aria-label', on ? (isPhone ? 'Watch the film fullscreen' : 'Mute the film') : 'Play the film with sound');
+      }
+      // The fullscreen player holds the whole 16:9 film; it starts loading once the sound is on
+      function prepareFullPlayer() {
+        if (fullPlayer) return;
+        fullPlayer = document.createElement('video');
+        fullPlayer.className = 'film-full';
+        fullPlayer.setAttribute('playsinline', '');
+        fullPlayer.preload = 'auto';
+        fullPlayer.src = filmVideo.dataset.srcFull;
+        film.appendChild(fullPlayer);
+        fullPlayer.addEventListener('webkitendfullscreen', backToInline);
+        document.addEventListener('fullscreenchange', () => {
+          if (!document.fullscreenElement) backToInline();
+        });
+      }
+      // Leaving fullscreen (or failing to enter it) hands playback back to the inline film
+      function backToInline() {
+        if (!fullPlayer) return;
+        if (!fullPlayer.paused) filmVideo.currentTime = fullPlayer.currentTime;
+        fullPlayer.pause();
+        fullPlayer.controls = false;
+        filmVideo.play().catch(() => {});
+      }
+      function openFullscreen() {
+        if (!fullPlayer) prepareFullPlayer();
+        fullPlayer.currentTime = filmVideo.currentTime;
+        fullPlayer.muted = false;
+        fullPlayer.controls = true;
+        filmVideo.pause();
+        fullPlayer.play().catch(() => {});
+        try {
+          if (fullPlayer.webkitEnterFullscreen && !fullPlayer.requestFullscreen) {
+            // iPhone: the native player
+            fullPlayer.webkitEnterFullscreen();
+          } else if (fullPlayer.requestFullscreen) {
+            fullPlayer.requestFullscreen().then(() => {
+              screen.orientation?.lock?.('landscape').catch(() => {});
+            }).catch(backToInline);
+          } else {
+            backToInline();
+          }
+        } catch (e) {
+          backToInline();
+        }
+        // Some browsers leave the request hanging: if fullscreen hasn't opened, never leave
+        // sound playing behind a hidden player
+        setTimeout(() => {
+          if (!document.fullscreenElement && !fullPlayer.webkitDisplayingFullscreen && !fullPlayer.paused) backToInline();
+        }, 1000);
       }
       // Reduced motion: no autoplay; the poster waits for a click
       if (!prefersReducedMotion && 'IntersectionObserver' in window) {
         new IntersectionObserver(entries => {
           entries.forEach(entry => {
             filmInView = entry.isIntersecting;
+            if (document.fullscreenElement) return;
             if (filmInView) {
               loadFilm();
               filmVideo.play().catch(() => {});
@@ -1568,6 +1645,9 @@
           filmVideo.currentTime = 0;
           setSound(true);
           filmVideo.play().catch(() => {});
+          if (isPhone) prepareFullPlayer();
+        } else if (isPhone) {
+          openFullscreen();
         } else {
           setSound(false);
         }
