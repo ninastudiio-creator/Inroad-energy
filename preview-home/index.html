@@ -449,11 +449,11 @@
       cursor: pointer;
     }
     /* Sound cue: a small glass button in the corner, so the film itself stays clear.
-       Desktop: bottom right. Phones: top right, away from the subtitles. */
+       Top right, away from the subtitles and the player bar. */
     .film-cue {
       position: absolute;
       right: 28px;
-      bottom: 28px;
+      top: 28px;
       display: inline-flex;
       align-items: center;
       gap: 10px;
@@ -496,7 +496,6 @@
        so it can be paused or scrubbed without turning the sound on */
     @media (min-width: 861px) {
       .film.is-awake .film-bar { opacity: 1; pointer-events: auto; }
-      .film.is-awake .film-cue { transform: translateY(-52px); }
     }
     .film.is-active:not(.is-awake) { cursor: none; }
     .film-btn {
@@ -1068,7 +1067,7 @@
       .film-bar { gap: 8px; padding: 36px 10px 6px; }
       .film-time { font-size: 11px; letter-spacing: 0.04em; margin: 0 4px; }
       .film-track-knob { transform: scale(1); }
-      .film-cue { top: 14px; right: 14px; bottom: auto; height: 36px; padding: 0 14px 0 12px; gap: 8px; font-size: 10px; letter-spacing: 0.14em; }
+      .film-cue { top: 14px; right: 14px; height: 36px; padding: 0 14px 0 12px; gap: 8px; font-size: 10px; letter-spacing: 0.14em; }
 
       /* What we do — the 157px desktop top padding has ID specificity, so the
          generic `section` rule never reached it on phones. */
