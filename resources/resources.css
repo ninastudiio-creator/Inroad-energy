@@ -422,6 +422,31 @@ nav.menu-open .nav-hamburger span:nth-child(3) { transform: translateY(-6.5px) r
 .article-figure figcaption strong { color: var(--navy); font-weight: 600; }
 .article-figure figcaption a { color: inherit; }
 
+/* Data table inside a figure; scrolls sideways on narrow screens, first column stays put */
+.article-table-wrap { overflow-x: auto; border: 1px solid var(--concrete); -webkit-overflow-scrolling: touch; }
+.article-table-wrap:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
+.article-table {
+  width: 100%;
+  min-width: 720px;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 14px;
+  line-height: 1.4;
+  color: rgba(27,42,74,0.8);
+  font-variant-numeric: tabular-nums;
+}
+.article-table th, .article-table td { padding: 14px 12px; text-align: right; vertical-align: middle; font-weight: 300; }
+.article-table th:first-child, .article-table td:nth-child(2), .article-table thead th:nth-child(2) { text-align: left; }
+.article-table th:first-child { padding-left: 18px; }
+.article-table td:last-child, .article-table th:last-child { padding-right: 18px; }
+.article-table td { white-space: nowrap; }
+.article-table thead th { background: var(--navy); color: #fff; font-size: 13px; font-weight: 500; vertical-align: bottom; }
+.article-table thead th span { display: block; font-weight: 300; opacity: 0.75; }
+.article-table tbody th, .article-table tfoot th { position: sticky; left: 0; background: var(--stone); color: var(--navy); font-weight: 500; }
+.article-table thead th:first-child { position: sticky; left: 0; }
+.article-table tbody th, .article-table tbody td { border-bottom: 1px solid var(--concrete); }
+.article-table tfoot th, .article-table tfoot td { background: var(--figure-bg); color: var(--navy); font-weight: 600; }
+
 /* ─── MORE RESOURCES ──────────────────────────────── */
 .more-resources {
   padding: 80px var(--pad-x) 110px;
@@ -551,7 +576,7 @@ footer a:focus-visible,
   .resource-card-text { padding: 24px 24px 22px; }
 
   /* Article: one column; the contents list is a desktop aid only */
-  .article-layout { grid-template-columns: 1fr; gap: 0; padding: 116px var(--pad-x) 64px; }
+  .article-layout { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 116px var(--pad-x) 64px; }
   .article-aside { position: static; }
   .article-back { margin-bottom: 28px; padding: 10px 0; }
   .article-toc { display: none; }
